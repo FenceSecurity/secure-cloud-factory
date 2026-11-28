@@ -115,3 +115,6 @@ See [security CI](docs/security-ci.md), [architecture decisions](docs/architectu
 
 An independent review of the initial policy found two real gaps: broad non-IAM write permissions could pass, and a standalone S3 companion resource could evade the bucket checks. Four synthetic reproductions confirmed the weaknesses. The policy was corrected, and all four cases now fail as intended. The [case study](docs/case-study-policy-review.md) includes the captured before/after evidence and the remaining limits of the checker.
 
+## 2027 development roadmap
+
+Follow the [project-specific 2027 roadmap](docs/roadmap-2027.md) for the planned milestones and selected daily tasks. The [central portfolio plan](https://github.com/FenceSecurity/FenceSecurity/tree/main/roadmap/2027) holds the complete calendar and evidence-linked progress tracker. Planned work is separate from the implementation and validation results above.
