@@ -1,0 +1,20 @@
+# Deliberately scoped baseline; this is not an all-controls compliance verdict.
+# The full scan command and additional production controls are in docs/security-ci.md.
+framework:
+  - terraform
+check:
+  - CKV_AWS_19  # S3 default encryption
+  - CKV_AWS_20  # No public bucket read ACL
+  - CKV_AWS_21  # S3 versioning
+  - CKV_AWS_36  # CloudTrail log file validation
+  - CKV_AWS_50  # Multi-region CloudTrail
+  - CKV_AWS_53  # Block public ACLs
+  - CKV_AWS_54  # Block public policies
+  - CKV_AWS_55  # Ignore public ACLs
+  - CKV_AWS_56  # Restrict public buckets
+  - CKV_AWS_57  # No public bucket write ACL
+  - CKV_AWS_130 # Disable automatic public IPv4 assignment
+compact: true
+download-external-modules: false
+skip-download: true
+

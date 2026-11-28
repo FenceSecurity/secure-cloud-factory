@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "framework_note": "Candidate mappings are illustrative and require control-owner/auditor approval. No compliance conclusion is asserted.",
+  "controls": [
+    {
+      "id": "SCF-GRC-01",
+      "objective": "Review and validate infrastructure changes",
+      "candidate_soc2": [
+        "CC8.1"
+      ],
+      "owner": "Repository maintainer",
+      "implementation": [
+        ".github/workflows/quality.yml",
+        ".github/workflows/aws-plan.yml",
+        ".github/CODEOWNERS"
+      ],
+      "local_evidence": "Policy/evidence regressions and selected IaC scan",
+      "deployment_evidence_required": [
+        "Protected branch configuration",
+        "Actual reviewer approval",
+        "Saved plan review and deployment record"
+      ],
+      "status": "implemented-locally-verified-in-part"
+    },
+    {
+      "id": "SCF-GRC-02",
+      "objective": "Limit cloud access to authorized identities",
+      "candidate_soc2": [
+        "CC6.1",
+        "CC6.3"
+      ],
+      "owner": "Lab account owner",
+      "implementation": [
+        "infra/bootstrap/main.tf",
+        "infra/bootstrap/tests/trust.tftest.hcl"
+      ],
+      "local_evidence": "OIDC/action-shape Python regressions",
+      "deployment_evidence_required": [
+        "Exact observed OIDC subject",
+        "Wrong-subject denial",
+        "Actual read-only effective permission test",
+        "Access review"
+      ],
+      "status": "implemented-live-validation-pending"
+    },
+    {
+      "id": "SCF-GRC-03",
+      "objective": "Protect storage configuration",
+      "candidate_soc2": [
+        "CC6.1",
+        "CC6.6"
+      ],
+      "owner": "Lab account owner",
+      "implementation": [
+        "infra/modules/private-bucket/main.tf",
+        "scripts/check_plan.py"
+      ],
+      "local_evidence": "Positive and negative synthetic bucket-policy tests; selected Checkov checks",
+      "deployment_evidence_required": [
+        "Actual bucket configuration",
+        "Unauthorized read denial",
+        "Version recovery exercise"
+      ],
+      "status": "implemented-live-validation-pending"
+    },
+    {
+      "id": "SCF-GRC-04",
+      "objective": "Monitor relevant cloud actions",
+      "candidate_soc2": [
+        "CC7.2"
+      ],
+      "owner": "Security operator",
+      "implementation": [
+        "infra/lab/main.tf"
+      ],
+      "local_evidence": "Policy test rejects a disabled configured trail",
+      "deployment_evidence_required": [
+        "Existing trail coverage or approved opt-in",
+        "Delivered event and digest validation",
+        "Alert delivery and triage exercise"
+      ],
+      "status": "optional-disabled-by-default"
+    },
+    {
+      "id": "SCF-GRC-05",
+      "objective": "Track weaknesses and verify remediation",
+      "candidate_soc2": [
+        "CC7.1"
+      ],
+      "owner": "Repository maintainer",
+      "implementation": [
+        "docs/case-study-policy-review.md",
+        "examples/policy-review-evidence.json",
+        "tests/test_plan_policy.py"
+      ],
+      "local_evidence": "Four captured policy bypass reproductions now rejected",
+      "deployment_evidence_required": [
+        "Repository CI result",
+        "Finding ownership and exception review"
+      ],
+      "status": "local-remediation-demonstrated"
+    },
+    {
+      "id": "SCF-GRC-06",
+      "objective": "Preserve evidence provenance and integrity",
+      "candidate_soc2": [
+        "CC2.3",
+        "CC8.1"
+      ],
+      "owner": "Control owner",
+      "implementation": [
+        "scripts/evidence.py",
+        "tests/test_evidence.py"
+      ],
+      "local_evidence": "Eleven local integrity/provenance regression tests",
+      "deployment_evidence_required": [
+        "Controlled evidence destination",
+        "Reviewer and collection period",
+        "Signed or independently trusted provenance if required"
+      ],
+      "status": "implemented-locally-verified"
+    }
+  ],
+  "open_findings": [
+    {
+      "id": "CVE-2024-23342",
+      "package": "ecdsa",
+      "version": "0.19.2",
+      "severity": "HIGH",
+      "risk_register_id": "R-12",
+      "status": "OPEN_PENDING_OWNER_DECISION",
+      "evidence": "examples/dependency-findings.json",
+      "review": "docs/dependency-risk-review.md",
+      "suppression_active": false
+    }
+  ]
+}

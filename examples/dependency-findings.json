@@ -1,0 +1,105 @@
+{
+  "source_kind": "observed-local-dependency-scan-excerpt",
+  "status": "OPEN_PENDING_OWNER_DECISION",
+  "review_date": "2026-11-27",
+  "scan_created_at": "2026-11-27T21:44:05.258819663-05:00",
+  "raw_report_sha256": "8a65ae2cfc60de3c6495bb1dc035da176be2554ab3faa296f3191aeaa4da147b",
+  "lockfile_sha256": "02cdc3c62f6a94cbda49a6ea84a8d5c85a6c0a8b046c14c9c5f64fc4bf788fc3",
+  "scan_scope": "Trivy filesystem vulnerability scan, HIGH and CRITICAL severities, recognized tools/requirements.txt",
+  "finding_count": 1,
+  "findings": [
+    {
+      "target": "tools/requirements.txt",
+      "class": "lang-pkgs",
+      "type": "pip",
+      "finding": {
+        "VulnerabilityID": "CVE-2024-23342",
+        "VendorIDs": [
+          "GHSA-wj6h-64fc-37mp"
+        ],
+        "PkgName": "ecdsa",
+        "PkgIdentifier": {
+          "PURL": "pkg:pypi/ecdsa@0.19.2",
+          "UID": "c67ea09e9f887580"
+        },
+        "InstalledVersion": "0.19.2",
+        "Status": "affected",
+        "SeveritySource": "ghsa",
+        "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2024-23342",
+        "DataSource": {
+          "ID": "ghsa",
+          "Name": "GitHub Security Advisory pip",
+          "URL": "https://github.com/advisories?query=type%3Areviewed+ecosystem%3Apip"
+        },
+        "Fingerprint": "sha256:c73ccf2907aad818ec0f590bb9f5aae1d940f131309affcd1093d78588e67a00",
+        "Title": "python-ecdsa: vulnerable to the Minerva attack",
+        "Description": "The `ecdsa` PyPI package is a pure Python implementation of ECC (Elliptic Curve Cryptography) with support for ECDSA (Elliptic Curve Digital Signature Algorithm), EdDSA (Edwards-curve Digital Signature Algorithm) and ECDH (Elliptic Curve Diffie-Hellman). Versions 0.18.0 and prior are vulnerable to the Minerva attack. As of time of publication, no known patched version exists.",
+        "Severity": "HIGH",
+        "CweIDs": [
+          "CWE-203",
+          "CWE-208",
+          "CWE-385"
+        ],
+        "VendorSeverity": {
+          "ghsa": 3,
+          "nvd": 3,
+          "redhat": 2
+        },
+        "CVSS": {
+          "ghsa": {
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "V3Score": 7.4
+          },
+          "nvd": {
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "V3Score": 7.4
+          },
+          "redhat": {
+            "V3Vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "V3Score": 7.4
+          }
+        },
+        "References": [
+          "https://access.redhat.com/security/cve/CVE-2024-23342",
+          "https://github.com/tlsfuzzer/python-ecdsa",
+          "https://github.com/tlsfuzzer/python-ecdsa/blob/master/SECURITY.md",
+          "https://github.com/tlsfuzzer/python-ecdsa/security/advisories/GHSA-wj6h-64fc-37mp",
+          "https://minerva.crocs.fi.muni.cz",
+          "https://minerva.crocs.fi.muni.cz/",
+          "https://nvd.nist.gov/vuln/detail/CVE-2024-23342",
+          "https://securitypitfalls.wordpress.com/2018/08/03/constant-time-compare-in-python",
+          "https://securitypitfalls.wordpress.com/2018/08/03/constant-time-compare-in-python/",
+          "https://www.cve.org/CVERecord?id=CVE-2024-23342"
+        ],
+        "PublishedDate": "2024-01-23T00:15:26.397Z",
+        "LastModifiedDate": "2026-06-17T07:12:38.053Z"
+      }
+    }
+  ],
+  "dependency_chain": [
+    "checkov==3.4.11",
+    "ecdsa==0.19.2"
+  ],
+  "upstream_advisory": "https://github.com/tlsfuzzer/python-ecdsa/security/advisories/GHSA-wj6h-64fc-37mp",
+  "installed_metadata_requirement": "ecdsa<1.0.0,>=0.19.0",
+  "upstream_source_files_verified_against_installed_package": [
+    {
+      "path": "checkov/common/external_checks/verification/verifier.py",
+      "tag": "3.4.11",
+      "sha256": "b79c50271f9354b840ac7b64dea315258294342a99ef6817954a4eeb07d43dba",
+      "identical": true
+    },
+    {
+      "path": "checkov/common/external_checks/verification/keys.py",
+      "tag": "3.4.11",
+      "sha256": "8c59677d0899b74ebc86c2d474858eb7d982790e08ba9d9e8fbfbec74271cb84",
+      "identical": true
+    }
+  ],
+  "decision": {
+    "accepted": false,
+    "suppressed": false,
+    "gate": "fail-closed",
+    "required_owner_decision": "Replacement or verified upstream change, or explicit narrowly scoped time-limited exception after review"
+  }
+}

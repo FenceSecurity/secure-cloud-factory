@@ -1,0 +1,5 @@
+expected_account_id = "000000000000" # Replace with your dedicated lab account.
+aws_region          = "us-east-1"
+project             = "fence-security"
+enable_cloudtrail   = false # Opt in only after checking existing account trails/costs.
+

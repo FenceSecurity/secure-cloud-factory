@@ -1,0 +1,125 @@
+{
+  "format_version": "1.2",
+  "fixture": true,
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_s3_bucket.example",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "example",
+          "values": {
+            "bucket": "example-synthetic-bucket",
+            "force_destroy": false
+          }
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.example",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "example",
+          "values": {
+            "bucket": "example-synthetic-bucket",
+            "block_public_acls": true,
+            "block_public_policy": false,
+            "ignore_public_acls": true,
+            "restrict_public_buckets": true
+          }
+        },
+        {
+          "address": "aws_s3_bucket_ownership_controls.example",
+          "mode": "managed",
+          "type": "aws_s3_bucket_ownership_controls",
+          "name": "example",
+          "values": {
+            "bucket": "example-synthetic-bucket",
+            "rule": [
+              {
+                "object_ownership": "BucketOwnerEnforced"
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_s3_bucket_versioning.example",
+          "mode": "managed",
+          "type": "aws_s3_bucket_versioning",
+          "name": "example",
+          "values": {
+            "bucket": "example-synthetic-bucket",
+            "versioning_configuration": [
+              {
+                "status": "Enabled"
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_s3_bucket_server_side_encryption_configuration.example",
+          "mode": "managed",
+          "type": "aws_s3_bucket_server_side_encryption_configuration",
+          "name": "example",
+          "values": {
+            "bucket": "example-synthetic-bucket",
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {
+                    "sse_algorithm": "AES256"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_s3_bucket_policy.example",
+          "mode": "managed",
+          "type": "aws_s3_bucket_policy",
+          "name": "example",
+          "values": {
+            "bucket": "example-synthetic-bucket",
+            "policy": "{\"Version\": \"2012-10-17\", \"Statement\": [{\"Effect\": \"Deny\", \"Principal\": \"*\", \"Action\": \"s3:*\", \"Resource\": [\"arn:aws:s3:::example-synthetic-bucket\", \"arn:aws:s3:::example-synthetic-bucket/*\"], \"Condition\": {\"Bool\": {\"aws:SecureTransport\": \"false\", \"aws:PrincipalIsAWSService\": \"false\"}}}]}"
+          }
+        },
+        {
+          "address": "aws_subnet.private",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "private",
+          "values": {
+            "map_public_ip_on_launch": true
+          }
+        },
+        {
+          "address": "aws_default_security_group.closed",
+          "mode": "managed",
+          "type": "aws_default_security_group",
+          "name": "closed",
+          "values": {
+            "ingress": [],
+            "egress": []
+          }
+        },
+        {
+          "address": "aws_route_table.isolated",
+          "mode": "managed",
+          "type": "aws_route_table",
+          "name": "isolated",
+          "values": {
+            "route": []
+          }
+        },
+        {
+          "address": "aws_iam_access_key.bad",
+          "mode": "managed",
+          "type": "aws_iam_access_key",
+          "name": "bad",
+          "values": {}
+        }
+      ]
+    }
+  },
+  "resource_changes": []
+}

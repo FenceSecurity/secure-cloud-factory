@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: security-baseline
+  namespace: argocd
+spec:
+  description: Local namespace security controls with a narrow GitOps boundary
+  sourceRepos:
+    - https://github.com/FenceSecurity/secure-cloud-factory.git
+  destinations:
+    - namespace: security-demo
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: ConfigMap
+    - group: ""
+      kind: ResourceQuota
+    - group: ""
+      kind: LimitRange
+    - group: networking.k8s.io
+      kind: NetworkPolicy
+

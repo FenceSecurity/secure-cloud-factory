@@ -1,0 +1,205 @@
+{
+  "source_kind": "synthetic-review-reproduction",
+  "review_date": "2026-11-27",
+  "before_source_sha256": "66ffae62199c303dbf3a8d138f530c542b738957e130c361037dec7d2e4cdb85",
+  "description": "Actual local outputs captured before independent review fixes. No AWS API was called.",
+  "cases": [
+    {
+      "name": "broad_s3_action",
+      "expected_control": "SCF-041",
+      "input": {
+        "format_version": "1.2",
+        "fixture": true,
+        "planned_values": {
+          "root_module": {
+            "resources": [
+              {
+                "address": "aws_iam_role_policy.plan",
+                "mode": "managed",
+                "type": "aws_iam_role_policy",
+                "values": {
+                  "policy": "{\"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"s3:*\", \"Resource\": \"*\"}]}"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "before": {
+        "schema_version": "1.0",
+        "tool": "secure-cloud-factory/plan-policy",
+        "source_kind": "synthetic-fixture",
+        "resource_count": 1,
+        "checks_evaluated": 2,
+        "passed": true,
+        "failures": [],
+        "scope": "Reviewed lab resource types and explicit safety properties; not a comprehensive cloud/IAM assessment"
+      },
+      "after": {
+        "schema_version": "1.0",
+        "tool": "secure-cloud-factory/plan-policy",
+        "source_kind": "synthetic-fixture",
+        "resource_count": 1,
+        "checks_evaluated": 2,
+        "passed": false,
+        "failures": [
+          {
+            "control": "SCF-041",
+            "resource": "aws_iam_role_policy.plan",
+            "message": "Plan-role policy must use reviewed metadata-read actions and exact lab/state scopes; only the known lock object may be written"
+          }
+        ],
+        "scope": "Reviewed lab resource types and explicit safety properties; not a comprehensive cloud/IAM assessment"
+      }
+    },
+    {
+      "name": "unrelated_compute_write",
+      "expected_control": "SCF-041",
+      "input": {
+        "format_version": "1.2",
+        "fixture": true,
+        "planned_values": {
+          "root_module": {
+            "resources": [
+              {
+                "address": "aws_iam_role_policy.plan",
+                "mode": "managed",
+                "type": "aws_iam_role_policy",
+                "values": {
+                  "policy": "{\"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"ec2:RunInstances\", \"Resource\": \"*\"}]}"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "before": {
+        "schema_version": "1.0",
+        "tool": "secure-cloud-factory/plan-policy",
+        "source_kind": "synthetic-fixture",
+        "resource_count": 1,
+        "checks_evaluated": 2,
+        "passed": true,
+        "failures": [],
+        "scope": "Reviewed lab resource types and explicit safety properties; not a comprehensive cloud/IAM assessment"
+      },
+      "after": {
+        "schema_version": "1.0",
+        "tool": "secure-cloud-factory/plan-policy",
+        "source_kind": "synthetic-fixture",
+        "resource_count": 1,
+        "checks_evaluated": 2,
+        "passed": false,
+        "failures": [
+          {
+            "control": "SCF-041",
+            "resource": "aws_iam_role_policy.plan",
+            "message": "Plan-role policy must use reviewed metadata-read actions and exact lab/state scopes; only the known lock object may be written"
+          }
+        ],
+        "scope": "Reviewed lab resource types and explicit safety properties; not a comprehensive cloud/IAM assessment"
+      }
+    },
+    {
+      "name": "bucket_deletion",
+      "expected_control": "SCF-041",
+      "input": {
+        "format_version": "1.2",
+        "fixture": true,
+        "planned_values": {
+          "root_module": {
+            "resources": [
+              {
+                "address": "aws_iam_role_policy.plan",
+                "mode": "managed",
+                "type": "aws_iam_role_policy",
+                "values": {
+                  "policy": "{\"Statement\": [{\"Effect\": \"Allow\", \"Action\": \"s3:DeleteBucket\", \"Resource\": \"arn:aws:s3:::example\"}]}"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "before": {
+        "schema_version": "1.0",
+        "tool": "secure-cloud-factory/plan-policy",
+        "source_kind": "synthetic-fixture",
+        "resource_count": 1,
+        "checks_evaluated": 2,
+        "passed": true,
+        "failures": [],
+        "scope": "Reviewed lab resource types and explicit safety properties; not a comprehensive cloud/IAM assessment"
+      },
+      "after": {
+        "schema_version": "1.0",
+        "tool": "secure-cloud-factory/plan-policy",
+        "source_kind": "synthetic-fixture",
+        "resource_count": 1,
+        "checks_evaluated": 2,
+        "passed": false,
+        "failures": [
+          {
+            "control": "SCF-041",
+            "resource": "aws_iam_role_policy.plan",
+            "message": "Plan-role policy must use reviewed metadata-read actions and exact lab/state scopes; only the known lock object may be written"
+          }
+        ],
+        "scope": "Reviewed lab resource types and explicit safety properties; not a comprehensive cloud/IAM assessment"
+      }
+    },
+    {
+      "name": "orphan_public_access_block",
+      "expected_control": "SCF-017",
+      "input": {
+        "format_version": "1.2",
+        "fixture": true,
+        "planned_values": {
+          "root_module": {
+            "resources": [
+              {
+                "address": "aws_s3_bucket_public_access_block.external",
+                "mode": "managed",
+                "type": "aws_s3_bucket_public_access_block",
+                "values": {
+                  "bucket": "external-bucket",
+                  "block_public_acls": false,
+                  "block_public_policy": false,
+                  "ignore_public_acls": false,
+                  "restrict_public_buckets": false
+                }
+              }
+            ]
+          }
+        }
+      },
+      "before": {
+        "schema_version": "1.0",
+        "tool": "secure-cloud-factory/plan-policy",
+        "source_kind": "synthetic-fixture",
+        "resource_count": 1,
+        "checks_evaluated": 1,
+        "passed": true,
+        "failures": [],
+        "scope": "Reviewed lab resource types and explicit safety properties; not a comprehensive cloud/IAM assessment"
+      },
+      "after": {
+        "schema_version": "1.0",
+        "tool": "secure-cloud-factory/plan-policy",
+        "source_kind": "synthetic-fixture",
+        "resource_count": 1,
+        "checks_evaluated": 2,
+        "passed": false,
+        "failures": [
+          {
+            "control": "SCF-017",
+            "resource": "aws_s3_bucket_public_access_block.external",
+            "message": "S3 companion must attach to a reviewed bucket present in final planned values; orphan/external bucket changes are not supported"
+          }
+        ],
+        "scope": "Reviewed lab resource types and explicit safety properties; not a comprehensive cloud/IAM assessment"
+      }
+    }
+  ],
+  "after_source_sha256": "137f5274928928221a50fb681c431d81e9de3069456b4b48a7ce11d53fe3d3bc"
+}

@@ -1,0 +1,6 @@
+bucket       = "fence-security-tfstate-000000000000-us-east-1"
+key          = "secure-cloud-factory/lab.tfstate"
+region       = "us-east-1"
+encrypt      = true
+use_lockfile = true
+

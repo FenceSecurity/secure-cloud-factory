@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: namespace-security-baseline
+  namespace: argocd
+spec:
+  project: security-baseline
+  source:
+    repoURL: https://github.com/FenceSecurity/secure-cloud-factory.git
+    targetRevision: main
+    path: gitops/baseline
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: security-demo
+  syncPolicy:
+    # No automated sync, pruning, or self-heal: inspect the first diff and sync manually.
+    syncOptions:
+      - PruneLast=true
+

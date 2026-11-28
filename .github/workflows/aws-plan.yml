@@ -1,0 +1,78 @@
+name: Reviewed AWS plan
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aws-lab-plan
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    # No pull_request trigger and no caller-selected ref: trusted main only.
+    if: github.ref == 'refs/heads/main' && vars.AWS_PLAN_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: aws-plan
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TF_IN_AUTOMATION: 'true'
+      TF_VAR_expected_account_id: ${{ vars.AWS_ACCOUNT_ID }}
+      TF_VAR_aws_region: ${{ vars.AWS_REGION }}
+      TF_VAR_project: ${{ vars.AWS_PROJECT_PREFIX }}
+      TF_VAR_enable_cloudtrail: ${{ vars.AWS_ENABLE_CLOUDTRAIL || 'false' }}
+      STATE_BUCKET: ${{ vars.TF_STATE_BUCKET }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify explicit configuration
+        shell: bash
+        run: |
+          test -n "$TF_VAR_expected_account_id"
+          test -n "$TF_VAR_aws_region"
+          test -n "$TF_VAR_project"
+          test -n "$STATE_BUCKET"
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
+          role-session-name: portfolio-plan-${{ github.run_id }}
+          role-duration-seconds: 900
+          mask-aws-account-id: true
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.2
+          terraform_wrapper: false
+      - name: Initialize protected state
+        run: |
+          terraform -chdir=infra/lab init -input=false -lockfile=readonly \
+            -backend-config="bucket=$STATE_BUCKET" \
+            -backend-config="key=secure-cloud-factory/lab.tfstate" \
+            -backend-config="region=$TF_VAR_aws_region" \
+            -backend-config="encrypt=true" \
+            -backend-config="use_lockfile=true"
+      - name: Plan without exposing raw plan values in workflow logs
+        shell: bash
+        run: |
+          umask 077
+          # Log/plan files stay on the ephemeral runner; do not upload real plans.
+          if ! terraform -chdir=infra/lab plan -input=false -lock-timeout=60s -out=lab.tfplan -no-color > terraform-private.log 2>&1; then
+            echo 'Terraform plan failed. Reproduce locally with the same configuration to inspect private diagnostics.'
+            exit 1
+          fi
+          terraform -chdir=infra/lab show -json lab.tfplan > plan.json
+          python3 scripts/check_plan.py plan.json --output reports/plan-policy.json
+      - name: Record summary only
+        if: success()
+        run: printf '%s\n' 'Terraform plan and the scoped lab policy passed. No apply was performed. Review a fresh saved plan locally before deployment.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Delete sensitive runner files
+        if: always()
+        run: rm -f plan.json infra/lab/lab.tfplan terraform-private.log
+

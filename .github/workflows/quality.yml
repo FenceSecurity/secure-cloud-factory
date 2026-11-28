@@ -1,0 +1,97 @@
+name: Quality and policy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  policy-and-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Policy and integrity regressions
+        run: python -m unittest discover -s tests -v
+      - name: Prove the allowed plan passes
+        run: python scripts/check_plan.py tests/fixtures/secure-plan.json --output reports/policy.json
+      - name: Prove the unsafe plan is blocked
+        shell: bash
+        run: |
+          set +e
+          python scripts/check_plan.py tests/fixtures/insecure-plan.json --output reports/rejected-plan.json
+          status=$?
+          set -e
+          test "$status" -eq 1
+      - name: Build clearly labeled synthetic evidence
+        env:
+          SOURCE_REVISION: ${{ github.sha }}
+        run: |
+          python scripts/evidence.py create --mode synthetic --revision "$SOURCE_REVISION" --input policy=reports/policy.json --input denied=reports/rejected-plan.json --output evidence-bundle
+          python scripts/evidence.py verify evidence-bundle
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: synthetic-security-evidence
+          path: evidence-bundle/
+          if-no-files-found: error
+          retention-days: 14
+
+  terraform:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        root: [bootstrap, lab]
+    env:
+      TF_IN_AUTOMATION: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.2
+          terraform_wrapper: false
+      - name: Enforce formatting
+        run: terraform fmt -check -recursive infra
+      - name: Initialize without any AWS backend
+        env:
+          TERRAFORM_ROOT: infra/${{ matrix.root }}
+        run: terraform -chdir="$TERRAFORM_ROOT" init -backend=false -input=false -lockfile=readonly
+      - name: Validate provider configuration
+        env:
+          TERRAFORM_ROOT: infra/${{ matrix.root }}
+        run: terraform -chdir="$TERRAFORM_ROOT" validate -no-color
+      - name: Exercise configuration with mocked providers
+        env:
+          TERRAFORM_ROOT: infra/${{ matrix.root }}
+        run: terraform -chdir="$TERRAFORM_ROOT" test -no-color
+
+  checkov-baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check --require-hashes -r tools/requirements.txt
+      - name: Gate the documented IaC baseline
+        run: checkov --config-file .checkov.yml --directory infra
+
