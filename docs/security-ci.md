@@ -15,6 +15,7 @@ Avoid `pull_request_target` for untrusted code. Do not run unreviewed PRs on sel
 | Terraform `init -backend=false` / `validate` | Signed, locked provider installation and provider schema validation; no AWS backend |
 | Terraform mock-provider tests | Configuration-level assertions for private networking, optional trail, trust claims, and state permissions; no live AWS calls |
 | Checkov | Explicitly selected AWS controls listed in `.checkov.yml`; failures block the job |
+| IaC scanner comparison | Behavioral fixtures compare the selected Checkov controls with Trivy; successful assessment is distinct from replacement readiness |
 | Gitleaks | Secret detection in the repository history/content according to its workflow configuration |
 | Trivy | Dependency/security scan according to `security-scans.yml` |
 | Optional CodeQL | Static code analysis when the repository/account supports it |
@@ -26,7 +27,11 @@ The initial resolved tool-dependency scan reports HIGH CVE-2024-23342 in `ecdsa`
 
 ## Checkov is a scoped baseline
 
-The direct tool dependency is in `tools/requirements.in`; `tools/requirements.txt` resolves and hashes its complete dependency set for installation and scanner discovery. CI selects checks for encryption, versioning, public access controls, public ACLs, subnet public addressing, multi-region CloudTrail, and trail digest generation. No selected check is soft-failed or blanket-skipped.
+The direct tool dependency is in `tools/requirements.in`; `tools/requirements.txt` resolves and hashes its complete dependency set for installation and scanner discovery. CI selects checks for S3 encryption configuration, versioning, public access controls, public ACLs, subnet public addressing, CloudTrail log validation, and Lambda X-Ray tracing. No selected check is soft-failed or blanket-skipped.
+
+The November 30, 2026 comparison identified an incorrect comment in the original configuration: `CKV_AWS_50` checks Lambda X-Ray tracing in pinned Checkov 3.4.11; multi-region CloudTrail is `CKV_AWS_67`, which is not selected. The current lab has no Lambda resources, so selecting check 50 does not add a live lab evaluation. The separate plan-policy rule SCF-030 and Terraform tests assess the lab's trail settings. The selected Checkov IDs have been preserved for the comparison, and the comment has been corrected. This is a coverage finding to review before changing the baseline.
+
+The same pinned Checkov version permits an absent S3 encryption block for `CKV_AWS_19`, reflecting its current default-encryption handling. The comparison's invalid-algorithm case probes the scanner's explicit configuration behavior; it is not a claim that omitting the block creates an unencrypted AWS bucket. See the [scanner comparison and evidence](iac-scanner-comparison.md) for the fixtures, observed gaps, and migration criteria.
 
 This scope is intentional. Production controls such as customer-managed KMS keys, replication, VPC flow logs, access-log destinations, centralized alerts, recovery testing, and retention requirements need a reviewed design and budget. A pass for the selected checks does not imply a pass for all Checkov policies or any compliance framework. A disabled optional resource can also be absent from a particular scan result.
 

@@ -7,7 +7,7 @@ check:
   - CKV_AWS_20  # No public bucket read ACL
   - CKV_AWS_21  # S3 versioning
   - CKV_AWS_36  # CloudTrail log file validation
-  - CKV_AWS_50  # Multi-region CloudTrail
+  - CKV_AWS_50  # Lambda X-Ray tracing; no Lambda exists in the current lab
   - CKV_AWS_53  # Block public ACLs
   - CKV_AWS_54  # Block public policies
   - CKV_AWS_55  # Ignore public ACLs

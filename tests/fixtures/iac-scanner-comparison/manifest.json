@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "scanners": {
+    "checkov": {
+      "version": "3.4.11"
+    },
+    "trivy": {
+      "version": "0.76.2"
+    }
+  },
+  "controls": [
+    {
+      "id": "CKV_AWS_19",
+      "title": "S3 encryption algorithm policy",
+      "trivy_ids": [
+        "AVD-AWS-0088"
+      ],
+      "mapping_status": "unsupported",
+      "mapping_note": "The pinned Checkov graph accepts absent encryption configuration, consistent with current S3 default encryption. The negative uses explicit NONE: parseable HCL but not a provider-valid deployment. AVD-AWS-0088 is deprecated; a missing Trivy evaluation is a coverage gap, never PASS. AVD-AWS-0132 requires a customer-managed key and is not equivalent to this AES256 policy. Observed with Trivy 0.76.2 embedded nondeprecated checks: AWS-0088 is absent on AES256, NONE, and omitted-encryption fixtures. No active equivalent is demonstrated. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/graph_checks/aws/S3BucketEncryption.yaml",
+        "https://avd.aquasec.com/misconfig/aws/s3/avd-aws-0088/"
+      ]
+    },
+    {
+      "id": "CKV_AWS_20",
+      "title": "S3 public read ACL",
+      "trivy_ids": [
+        "AVD-AWS-0092"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "Trivy AVD-AWS-0092 covers public ACL access and is also the candidate for CKV_AWS_57. Each behavior has its own fixture pair; matching names or totals does not establish broader equivalence. Public-access-block settings remain true, so this probes declared ACL policy, not demonstrated public reachability. Observed: with public ACLs ignored, Checkov rejects public-read while Trivy emits only an unscoped AWS-0092 PASS; the additional unblocked ACL variant produces AWS-0092 FAIL on aws_s3_bucket_acl.subject. These policies differ in context. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/graph_checks/aws/S3PublicACLRead.yaml",
+        "https://avd.aquasec.com/misconfig/aws/s3/avd-aws-0092/"
+      ]
+    },
+    {
+      "id": "CKV_AWS_21",
+      "title": "S3 versioning",
+      "trivy_ids": [
+        "AVD-AWS-0090"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "Fixtures use a separate aws_s3_bucket_versioning resource linked to the exact target bucket. Versioning policy is evaluated independently from unrelated bucket findings. Observed Trivy failure attaches to aws_s3_bucket_versioning.subject rather than the bucket, so cases name both exact native resource addresses. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/graph_checks/aws/S3BucketVersioning.yaml",
+        "https://avd.aquasec.com/misconfig/aws/s3/avd-aws-0090/"
+      ]
+    },
+    {
+      "id": "CKV_AWS_36",
+      "title": "CloudTrail log file validation",
+      "trivy_ids": [
+        "AVD-AWS-0016"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "Only the enable_log_file_validation declaration is changed. This is static configuration evidence, not a delivered-log integrity verification. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/resource/aws/CloudtrailLogValidation.py",
+        "https://avd.aquasec.com/misconfig/aws/cloudtrail/avd-aws-0016/"
+      ]
+    },
+    {
+      "id": "CKV_AWS_50",
+      "title": "Lambda X-Ray tracing",
+      "trivy_ids": [
+        "AVD-AWS-0066"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "CKV_AWS_50 is Lambda X-Ray tracing, not multi-region CloudTrail (that is CKV_AWS_67 and is outside the selected 11). Pinned Checkov accepts Active and PassThrough; the additional PassThrough fixture probes semantic differences instead of inferring equivalence from the Active/missing pair. No Lambda archive is supplied. Observed: the omitted-tracing case fails both selected checks, but PassThrough passes Checkov and fails Trivy. A passing Active pair alone would hide this difference. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/resource/aws/LambdaXrayEnabled.py",
+        "https://avd.aquasec.com/misconfig/aws/lambda/avd-aws-0066/"
+      ]
+    },
+    {
+      "id": "CKV_AWS_53",
+      "title": "S3 block public ACLs",
+      "trivy_ids": [
+        "AVD-AWS-0086"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "Only block_public_acls is changed; both scanners must evaluate the exact declared public-access control, even if their native resource attachment differs. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/resource/aws/S3BlockPublicACLs.py",
+        "https://avd.aquasec.com/misconfig/aws/s3/avd-aws-0086/"
+      ]
+    },
+    {
+      "id": "CKV_AWS_54",
+      "title": "S3 block public policy",
+      "trivy_ids": [
+        "AVD-AWS-0087"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "Only block_public_policy is changed. Failure is a policy-configuration result, not proof that an anonymous request can reach the fictional bucket. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/resource/aws/S3BlockPublicPolicy.py",
+        "https://avd.aquasec.com/misconfig/aws/s3/avd-aws-0087/"
+      ]
+    },
+    {
+      "id": "CKV_AWS_55",
+      "title": "S3 ignore public ACLs",
+      "trivy_ids": [
+        "AVD-AWS-0091"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "Only ignore_public_acls is changed; this behavior differs from rejecting new public ACL assignments and has its own negative fixture. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/resource/aws/S3IgnorePublicACLs.py",
+        "https://avd.aquasec.com/misconfig/aws/s3/avd-aws-0091/"
+      ]
+    },
+    {
+      "id": "CKV_AWS_56",
+      "title": "S3 restrict public buckets",
+      "trivy_ids": [
+        "AVD-AWS-0093"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "Only restrict_public_buckets is changed. The fixture does not include a public bucket policy or make a live exposure claim. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/resource/aws/S3RestrictPublicBuckets.py",
+        "https://avd.aquasec.com/misconfig/aws/s3/avd-aws-0093/"
+      ]
+    },
+    {
+      "id": "CKV_AWS_57",
+      "title": "S3 public write ACL",
+      "trivy_ids": [
+        "AVD-AWS-0092"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "Trivy combines public read and write ACL access in AVD-AWS-0092, so two Checkov controls map to one Trivy ID. The canned public-read-write variant necessarily includes read; it is isolated from other variants and tests the selected write control explicitly. This is not a claim that all custom grants are equivalent. Observed: with public ACLs ignored, Checkov rejects public-read-write while Trivy emits only an unscoped AWS-0092 PASS; explicitly disabling the blocks produces AWS-0092 FAIL on aws_s3_bucket_acl.subject. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/graph_checks/aws/S3PublicACLWrite.yaml",
+        "https://avd.aquasec.com/misconfig/aws/s3/avd-aws-0092/"
+      ]
+    },
+    {
+      "id": "CKV_AWS_130",
+      "title": "Subnet automatic public IPv4 assignment",
+      "trivy_ids": [
+        "AVD-AWS-0164"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "Only the subnet automatic-public-IPv4 flag is changed; actual routing and runtime reachability remain outside static scanner scope. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/resource/aws/SubnetPublicIP.py",
+        "https://avd.aquasec.com/misconfig/aws/ec2/avd-aws-0164/"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "s3-encryption-secure",
+      "control_id": "CKV_AWS_19",
+      "kind": "secure",
+      "directory": "s3-encryption-secure",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "PASS"
+    },
+    {
+      "id": "s3-encryption-unsafe",
+      "control_id": "CKV_AWS_19",
+      "kind": "unsafe",
+      "directory": "s3-encryption-unsafe",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "FAIL"
+    },
+    {
+      "id": "s3-public-read-acl-secure",
+      "control_id": "CKV_AWS_20",
+      "kind": "secure",
+      "directory": "s3-public-read-acl-secure",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "PASS",
+      "trivy_resource": "aws_s3_bucket_acl.subject"
+    },
+    {
+      "id": "s3-public-read-acl-unsafe",
+      "control_id": "CKV_AWS_20",
+      "kind": "unsafe",
+      "directory": "s3-public-read-acl-unsafe",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "FAIL",
+      "trivy_resource": "aws_s3_bucket_acl.subject"
+    },
+    {
+      "id": "s3-versioning-secure",
+      "control_id": "CKV_AWS_21",
+      "kind": "secure",
+      "directory": "s3-versioning-secure",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "PASS",
+      "trivy_resource": "aws_s3_bucket_versioning.subject"
+    },
+    {
+      "id": "s3-versioning-unsafe",
+      "control_id": "CKV_AWS_21",
+      "kind": "unsafe",
+      "directory": "s3-versioning-unsafe",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "FAIL",
+      "trivy_resource": "aws_s3_bucket_versioning.subject"
+    },
+    {
+      "id": "cloudtrail-log-validation-secure",
+      "control_id": "CKV_AWS_36",
+      "kind": "secure",
+      "directory": "cloudtrail-log-validation-secure",
+      "resource": "aws_cloudtrail.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "PASS"
+    },
+    {
+      "id": "cloudtrail-log-validation-unsafe",
+      "control_id": "CKV_AWS_36",
+      "kind": "unsafe",
+      "directory": "cloudtrail-log-validation-unsafe",
+      "resource": "aws_cloudtrail.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "FAIL"
+    },
+    {
+      "id": "lambda-xray-tracing-secure",
+      "control_id": "CKV_AWS_50",
+      "kind": "secure",
+      "directory": "lambda-xray-tracing-secure",
+      "resource": "aws_lambda_function.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "PASS"
+    },
+    {
+      "id": "lambda-xray-tracing-unsafe",
+      "control_id": "CKV_AWS_50",
+      "kind": "unsafe",
+      "directory": "lambda-xray-tracing-unsafe",
+      "resource": "aws_lambda_function.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "FAIL"
+    },
+    {
+      "id": "s3-block-public-acls-secure",
+      "control_id": "CKV_AWS_53",
+      "kind": "secure",
+      "directory": "s3-block-public-acls-secure",
+      "resource": "aws_s3_bucket_public_access_block.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "PASS"
+    },
+    {
+      "id": "s3-block-public-acls-unsafe",
+      "control_id": "CKV_AWS_53",
+      "kind": "unsafe",
+      "directory": "s3-block-public-acls-unsafe",
+      "resource": "aws_s3_bucket_public_access_block.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "FAIL"
+    },
+    {
+      "id": "s3-block-public-policy-secure",
+      "control_id": "CKV_AWS_54",
+      "kind": "secure",
+      "directory": "s3-block-public-policy-secure",
+      "resource": "aws_s3_bucket_public_access_block.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "PASS"
+    },
+    {
+      "id": "s3-block-public-policy-unsafe",
+      "control_id": "CKV_AWS_54",
+      "kind": "unsafe",
+      "directory": "s3-block-public-policy-unsafe",
+      "resource": "aws_s3_bucket_public_access_block.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "FAIL"
+    },
+    {
+      "id": "s3-ignore-public-acls-secure",
+      "control_id": "CKV_AWS_55",
+      "kind": "secure",
+      "directory": "s3-ignore-public-acls-secure",
+      "resource": "aws_s3_bucket_public_access_block.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "PASS"
+    },
+    {
+      "id": "s3-ignore-public-acls-unsafe",
+      "control_id": "CKV_AWS_55",
+      "kind": "unsafe",
+      "directory": "s3-ignore-public-acls-unsafe",
+      "resource": "aws_s3_bucket_public_access_block.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "FAIL"
+    },
+    {
+      "id": "s3-restrict-public-buckets-secure",
+      "control_id": "CKV_AWS_56",
+      "kind": "secure",
+      "directory": "s3-restrict-public-buckets-secure",
+      "resource": "aws_s3_bucket_public_access_block.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "PASS"
+    },
+    {
+      "id": "s3-restrict-public-buckets-unsafe",
+      "control_id": "CKV_AWS_56",
+      "kind": "unsafe",
+      "directory": "s3-restrict-public-buckets-unsafe",
+      "resource": "aws_s3_bucket_public_access_block.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "FAIL"
+    },
+    {
+      "id": "s3-public-write-acl-secure",
+      "control_id": "CKV_AWS_57",
+      "kind": "secure",
+      "directory": "s3-public-write-acl-secure",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "PASS",
+      "trivy_resource": "aws_s3_bucket_acl.subject"
+    },
+    {
+      "id": "s3-public-write-acl-unsafe",
+      "control_id": "CKV_AWS_57",
+      "kind": "unsafe",
+      "directory": "s3-public-write-acl-unsafe",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "FAIL",
+      "trivy_resource": "aws_s3_bucket_acl.subject"
+    },
+    {
+      "id": "subnet-public-ip-secure",
+      "control_id": "CKV_AWS_130",
+      "kind": "secure",
+      "directory": "subnet-public-ip-secure",
+      "resource": "aws_subnet.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "PASS"
+    },
+    {
+      "id": "subnet-public-ip-unsafe",
+      "control_id": "CKV_AWS_130",
+      "kind": "unsafe",
+      "directory": "subnet-public-ip-unsafe",
+      "resource": "aws_subnet.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "FAIL"
+    },
+    {
+      "id": "s3-encryption-default-accepted",
+      "control_id": "CKV_AWS_19",
+      "kind": "secure",
+      "directory": "s3-encryption-default-accepted",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "PASS"
+    },
+    {
+      "id": "lambda-xray-passthrough-accepted",
+      "control_id": "CKV_AWS_50",
+      "kind": "secure",
+      "directory": "lambda-xray-passthrough-accepted",
+      "resource": "aws_lambda_function.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "PASS"
+    },
+    {
+      "id": "s3-public-read-acl-unblocked-unsafe",
+      "control_id": "CKV_AWS_20",
+      "kind": "unsafe",
+      "directory": "s3-public-read-acl-unblocked-unsafe",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "FAIL",
+      "trivy_resource": "aws_s3_bucket_acl.subject"
+    },
+    {
+      "id": "s3-public-write-acl-unblocked-unsafe",
+      "control_id": "CKV_AWS_57",
+      "kind": "unsafe",
+      "directory": "s3-public-write-acl-unblocked-unsafe",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "expected_checkov_status": "FAIL",
+      "trivy_resource": "aws_s3_bucket_acl.subject"
+    }
+  ]
+}

@@ -115,6 +115,12 @@ See [security CI](docs/security-ci.md), [architecture decisions](docs/architectu
 
 An independent review of the initial policy found two real gaps: broad non-IAM write permissions could pass, and a standalone S3 companion resource could evade the bucket checks. Four synthetic reproductions confirmed the weaknesses. The policy was corrected, and all four cases now fail as intended. The [case study](docs/case-study-policy-review.md) includes the captured before/after evidence and the remaining limits of the checker.
 
+## Scanner remediation comparison
+
+The [IaC scanner comparison](docs/iac-scanner-comparison.md) tests the **11 selected Checkov control IDs against 26 synthetic Terraform cases** and compares their observed behavior with pinned Trivy checks. It includes **34 comparison regression tests**, exact-resource matching, version and input hashes, raw reports, and a dedicated [comparison workflow](https://github.com/FenceSecurity/secure-cloud-factory/actions/workflows/iac-scanner-comparison.yml).
+
+The comparison identified an incorrect original comment: `CKV_AWS_50` is Lambda X-Ray tracing, not multi-region CloudTrail. It also documents Checkov's default-encryption handling, differences in ACL and tracing policies, and the limits of Trivy's resource-less aggregate PASS output. Successful assessment is separate from replacement readiness. The existing Checkov gate and the open dependency finding remain in place while those results are reviewed.
+
 ## 2027 development roadmap
 
 Follow the [project-specific 2027 roadmap](docs/roadmap-2027.md) for the planned milestones and selected daily tasks. The [central portfolio plan](https://github.com/FenceSecurity/FenceSecurity/tree/main/roadmap/2027) holds the complete calendar and evidence-linked progress tracker. Planned work is separate from the implementation and validation results above.

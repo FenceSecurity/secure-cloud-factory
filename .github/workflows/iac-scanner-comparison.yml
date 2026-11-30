@@ -1,0 +1,70 @@
+name: IaC scanner comparison
+
+on:
+  pull_request:
+    paths:
+      - '.checkov.yml'
+      - '.github/workflows/iac-scanner-comparison.yml'
+      - '.github/scripts/install_scanners.py'
+      - '.github/security-tools.json'
+      - 'tools/requirements.txt'
+      - 'scripts/compare_iac_scanners.py'
+      - 'tests/test_iac_scanner_comparison.py'
+      - 'tests/fixtures/iac-scanner-comparison/**'
+  push:
+    branches: [main]
+    paths:
+      - '.checkov.yml'
+      - '.github/workflows/iac-scanner-comparison.yml'
+      - '.github/scripts/install_scanners.py'
+      - '.github/security-tools.json'
+      - 'tools/requirements.txt'
+      - 'scripts/compare_iac_scanners.py'
+      - 'tests/test_iac_scanner_comparison.py'
+      - 'tests/fixtures/iac-scanner-comparison/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iac-comparison-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare-scanner-coverage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SOURCE_REVISION: ${{ github.sha }}
+      TRIVY_CACHE_DIR: ${{ runner.temp }}/trivy-comparison-cache
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Test comparison evidence boundaries
+        run: python -m unittest discover -s tests -p 'test_iac_scanner_comparison.py' -v
+      - name: Install hash-pinned baseline scanner
+        run: python -m pip install --disable-pip-version-check --require-hashes -r tools/requirements.txt
+      - name: Install checksum-pinned candidate scanner
+        run: python .github/scripts/install_scanners.py trivy
+      - name: Compare actual control behavior
+        shell: bash
+        run: |
+          python scripts/compare_iac_scanners.py \
+            --manifest tests/fixtures/iac-scanner-comparison/manifest.json \
+            --checkov "$(command -v checkov)" \
+            --trivy "$RUNNER_TEMP/portfolio-bin/trivy" \
+            --output reports/iac-scanner-comparison \
+            --revision "$SOURCE_REVISION"
+      - name: Retain comparison and raw scanner evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: iac-scanner-comparison
+          path: reports/iac-scanner-comparison/
+          if-no-files-found: error
+          retention-days: 30

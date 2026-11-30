@@ -61,6 +61,12 @@ The owner can review these options:
 
 Until a decision and its implementation are reviewed, keep the finding open and the HIGH/CRITICAL gate blocking. Do not delete the package from the lock while leaving the installed dependency present, move it to an unscanned path, or suppress all unfixed findings to manufacture a green result.
 
+## November 30 comparison work
+
+The [IaC scanner comparison](iac-scanner-comparison.md) adds behavioral fixtures for the 11 selected Checkov controls and compares their observed results with pinned Trivy checks. It preserves the existing baseline and the unresolved dependency gate. A successful assessment means the evidence is complete; it does not imply that replacement coverage is sufficient or that this CVE is remediated.
+
+The comparison also identified an incorrect baseline comment: `CKV_AWS_50` evaluates Lambda X-Ray tracing rather than multi-region CloudTrail. The comment and coverage description have been corrected without changing the selected check IDs. `CKV_AWS_19` also permits missing explicit encryption configuration in the pinned version; its static negative fixture tests an invalid algorithm instead. These details are recorded so the remediation decision uses actual behavior.
+
 ## Reproduce the evidence
 
 The dependency lock can be installed in an isolated environment with:

@@ -1,0 +1,24 @@
+# Static scanner fixture. Never initialize, plan, or apply this directory.
+resource "aws_s3_bucket" "subject" {
+  bucket = "scf-scanner-comparison-fictional"
+}
+
+resource "aws_s3_bucket_acl" "subject" {
+  bucket = aws_s3_bucket.subject.id
+  acl    = "private"
+}
+
+resource "aws_s3_bucket_versioning" "subject" {
+  bucket = aws_s3_bucket.subject.id
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+resource "aws_s3_bucket_public_access_block" "subject" {
+  bucket                  = aws_s3_bucket.subject.id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
