@@ -121,6 +121,8 @@ The [IaC scanner comparison](docs/iac-scanner-comparison.md) tests the **11 sele
 
 The comparison identified an incorrect original comment: `CKV_AWS_50` is Lambda X-Ray tracing, not multi-region CloudTrail. It also documents Checkov's default-encryption handling, differences in ACL and tracing policies, and the limits of Trivy's resource-less aggregate PASS output. Successful assessment is separate from replacement readiness. The existing Checkov gate and the open dependency finding remain in place while those results are reviewed.
 
+The [November 30 hosted result](examples/iac-scanner-comparison/README.md) completed all 26 cases: **10 exact expected negative observations, 12 unproven cases, and 4 gaps**. Candidate replacement readiness is **false**. The separate quality run passed **80 Python tests** plus the Terraform and Checkov jobs.
+
 ## 2027 development roadmap
 
 Follow the [project-specific 2027 roadmap](docs/roadmap-2027.md) for the planned milestones and selected daily tasks. The [central portfolio plan](https://github.com/FenceSecurity/FenceSecurity/tree/main/roadmap/2027) holds the complete calendar and evidence-linked progress tracker. Planned work is separate from the implementation and validation results above.

@@ -10,6 +10,14 @@ This comparison exercises the **11 Checkov IDs actually selected in `.checkov.ym
 
 ## The comparison boundary
 
+### Hosted result: November 30, 2026
+
+The [hosted comparison run](https://github.com/FenceSecurity/secure-cloud-factory/actions/runs/46465343299) completed all **26 cases** for source commit [`76205f4`](https://github.com/FenceSecurity/secure-cloud-factory/commit/76205f4652c1464f0010c481f608358c16ddc0a9). It recorded **10 exact expected negative observations, 12 cases with candidate target attribution unproven, and 4 explicit gaps**. It recorded **zero exact positive observations** for the candidate and therefore `replacement_ready: false`.
+
+The [preserved reports and artifact provenance](../examples/iac-scanner-comparison/README.md) contain the case-level results, versions, source/input hashes, and raw-output references. All 26 Checkov expectations matched. The separate [quality workflow](https://github.com/FenceSecurity/secure-cloud-factory/actions/runs/46465343365) passed 80 Python tests and its Terraform/Checkov jobs; the separate dependency gate still flags the open `ecdsa` issue.
+
+### Data flow
+
 ```mermaid
 flowchart TD
     Baseline["Selected control IDs"] --> Cases["Secure and unsafe fixtures"]

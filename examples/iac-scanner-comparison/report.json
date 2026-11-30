@@ -1,0 +1,3088 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "observed-scanner-run-on-synthetic-static-fixtures",
+  "generated_at": "2026-11-30T16:44:55.172355+00:00",
+  "source_revision": "76205f4652c1464f0010c481f608358c16ddc0a9",
+  "revision_binding": "caller-supplied Git revision; exact inputs independently hashed",
+  "assessment_status": "complete",
+  "replacement_ready": false,
+  "migration_approved": false,
+  "required_case_count": 26,
+  "inputs": [
+    {
+      "role": "manifest",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/manifest.json",
+      "sha256": "c5f40dcc85c10aeec3e0115c43d44fe4f051f2499f6c84140a3bfd0a7d456a98"
+    },
+    {
+      "role": "baseline_config",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/.checkov.yml",
+      "sha256": "77816d2f417e768f1f093ab87f6ef16cec83f2830917f908320377aeb1e2398c"
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-encryption-secure",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-encryption-secure/main.tf",
+      "sha256": "ea5f572b116d33fce86b99065baf823f43104a0163761ced32bd1f395b5a89fb",
+      "size_bytes": 858
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-encryption-unsafe",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-encryption-unsafe/main.tf",
+      "sha256": "262d8800af006555c7b6af30573a386a4da55e293f88d43f435b7856c86c319c",
+      "size_bytes": 856
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-public-read-acl-secure",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-public-read-acl-secure/main.tf",
+      "sha256": "ea5f572b116d33fce86b99065baf823f43104a0163761ced32bd1f395b5a89fb",
+      "size_bytes": 858
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-public-read-acl-unsafe",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-public-read-acl-unsafe/main.tf",
+      "sha256": "2c6864bf1c4699aa037e00679a1a77f49a50753bc533749f054cf7df4a1eb23b",
+      "size_bytes": 862
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-versioning-secure",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-versioning-secure/main.tf",
+      "sha256": "ea5f572b116d33fce86b99065baf823f43104a0163761ced32bd1f395b5a89fb",
+      "size_bytes": 858
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-versioning-unsafe",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-versioning-unsafe/main.tf",
+      "sha256": "c44c5efd5f73eb811a83e2480d636d7730817ef2a3c4ef0a9ad091750933ddb3",
+      "size_bytes": 860
+    },
+    {
+      "role": "fixture",
+      "case_id": "cloudtrail-log-validation-secure",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/cloudtrail-log-validation-secure/main.tf",
+      "sha256": "e63777d06b8538e3267f6570b4d9caec236f7e3fa17e5c2b5df820e5198ce4a0",
+      "size_bytes": 404
+    },
+    {
+      "role": "fixture",
+      "case_id": "cloudtrail-log-validation-unsafe",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/cloudtrail-log-validation-unsafe/main.tf",
+      "sha256": "1aac58da1b3fe7a816462167b47340569f9cdfd151c848c16789b8f027cd144c",
+      "size_bytes": 405
+    },
+    {
+      "role": "fixture",
+      "case_id": "lambda-xray-tracing-secure",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/lambda-xray-tracing-secure/main.tf",
+      "sha256": "614ccca9240788c4197e7f6a0c1ceb3fd30fed9d8563f91967c2a55926cb1d77",
+      "size_bytes": 401
+    },
+    {
+      "role": "fixture",
+      "case_id": "lambda-xray-tracing-unsafe",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/lambda-xray-tracing-unsafe/main.tf",
+      "sha256": "f152ae138c62ec6eeb93f7ffcb5bb5fe8f544f7fda2e0e1359da962bb3f18332",
+      "size_bytes": 358
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-block-public-acls-secure",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-block-public-acls-secure/main.tf",
+      "sha256": "ea5f572b116d33fce86b99065baf823f43104a0163761ced32bd1f395b5a89fb",
+      "size_bytes": 858
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-block-public-acls-unsafe",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-block-public-acls-unsafe/main.tf",
+      "sha256": "ef50ca701ac0d0f64154bec065cd29bac1bb643e3574a9c27bc18d1e2f4879ed",
+      "size_bytes": 859
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-block-public-policy-secure",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-block-public-policy-secure/main.tf",
+      "sha256": "ea5f572b116d33fce86b99065baf823f43104a0163761ced32bd1f395b5a89fb",
+      "size_bytes": 858
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-block-public-policy-unsafe",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-block-public-policy-unsafe/main.tf",
+      "sha256": "ac452ccaf7fbece4501a48cb85f5ebba51fdd8697b2299f67847370a3773e5fc",
+      "size_bytes": 859
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-ignore-public-acls-secure",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-ignore-public-acls-secure/main.tf",
+      "sha256": "ea5f572b116d33fce86b99065baf823f43104a0163761ced32bd1f395b5a89fb",
+      "size_bytes": 858
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-ignore-public-acls-unsafe",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-ignore-public-acls-unsafe/main.tf",
+      "sha256": "200afbe09a0b7927dc3912856d9afb26969eb34fe9f782427d8860eee174797d",
+      "size_bytes": 859
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-restrict-public-buckets-secure",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-restrict-public-buckets-secure/main.tf",
+      "sha256": "ea5f572b116d33fce86b99065baf823f43104a0163761ced32bd1f395b5a89fb",
+      "size_bytes": 858
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-restrict-public-buckets-unsafe",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-restrict-public-buckets-unsafe/main.tf",
+      "sha256": "2d1a258777167bc3fb52aa7c8afb6fe61c34f113b6c460ac724f938cea17dd75",
+      "size_bytes": 859
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-public-write-acl-secure",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-public-write-acl-secure/main.tf",
+      "sha256": "ea5f572b116d33fce86b99065baf823f43104a0163761ced32bd1f395b5a89fb",
+      "size_bytes": 858
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-public-write-acl-unsafe",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-public-write-acl-unsafe/main.tf",
+      "sha256": "5c9e516b729e0fd2b8a6821d28f93a3e31605c772abf9ecc8b2fd1fcba5637c7",
+      "size_bytes": 868
+    },
+    {
+      "role": "fixture",
+      "case_id": "subnet-public-ip-secure",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/subnet-public-ip-secure/main.tf",
+      "sha256": "b677e0a8a6de692f9554aae18a4404ef22eedd252c662ab6f67fcae985fe06f3",
+      "size_bytes": 240
+    },
+    {
+      "role": "fixture",
+      "case_id": "subnet-public-ip-unsafe",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/subnet-public-ip-unsafe/main.tf",
+      "sha256": "f36e49e5a7eccf8b6d2aec5b4de159738ec755fe9936b49d293b0e69cca2a287",
+      "size_bytes": 239
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-encryption-default-accepted",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-encryption-default-accepted/main.tf",
+      "sha256": "e5e43b10510637db8ed612614d0924f435c0ce37599f1153801c1ea43b114ff8",
+      "size_bytes": 649
+    },
+    {
+      "role": "fixture",
+      "case_id": "lambda-xray-passthrough-accepted",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/lambda-xray-passthrough-accepted/main.tf",
+      "sha256": "8e2b2e491627468d0de1a7da9555f50182630cbdffe935dbfac5d5059d9e6869",
+      "size_bytes": 406
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-public-read-acl-unblocked-unsafe",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-public-read-acl-unblocked-unsafe/main.tf",
+      "sha256": "42324056e321d9c99115f8fe405640fa0014faf36ad4addb76ee86ac4a2c3c0a",
+      "size_bytes": 948
+    },
+    {
+      "role": "fixture",
+      "case_id": "s3-public-write-acl-unblocked-unsafe",
+      "path": "/home/runner/work/secure-cloud-factory/secure-cloud-factory/tests/fixtures/iac-scanner-comparison/s3-public-write-acl-unblocked-unsafe/main.tf",
+      "sha256": "1d63784fa650892d934bb962597529e08f3e7f002012ca42644704f7e0ef9a7b",
+      "size_bytes": 954
+    }
+  ],
+  "harness_sha256": "8ac70cab8aa79253bd389360e054021e8b28340c755b3c0a49eb24bd3db1b7e1",
+  "scanners": {
+    "checkov": {
+      "version": "3.4.11",
+      "executable": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+      "executable_sha256": "dc7add9e218354081a01ba566e354e88b340615ad6d3a5b33b36ff72791aaeb8"
+    },
+    "trivy": {
+      "version": "0.76.2",
+      "executable": "/home/runner/work/_temp/portfolio-bin/trivy",
+      "executable_sha256": "6a972c69606c7b3ea4c6bdcc6fc9332ea9ad38381624310c1e85cc77345909f3"
+    }
+  },
+  "runs": [
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--version"
+      ],
+      "returncode": 0,
+      "error": null,
+      "duration_seconds": 3.35,
+      "stdout": "raw/checkov-version.stdout",
+      "stderr": "raw/checkov-version.stderr",
+      "stdout_sha256": "f02a81f28ef1401e3cd199fc021643de3350812c53c8a00003b70124fb243e43",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 7,
+      "stderr_bytes": 0
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--version"
+      ],
+      "returncode": 0,
+      "error": null,
+      "duration_seconds": 0.061,
+      "stdout": "raw/trivy-version.stdout",
+      "stderr": "raw/trivy-version.stderr",
+      "stdout_sha256": "13b9af18ad5820c1fcfef7cf01b67ea74239fe905c0571822df31e88c16aabc9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 16,
+      "stderr_bytes": 0
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-encryption-secure",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 0,
+      "error": null,
+      "duration_seconds": 2.386,
+      "stdout": "raw/s3-encryption-secure-checkov.stdout",
+      "stderr": "raw/s3-encryption-secure-checkov.stderr",
+      "stdout_sha256": "b6af12f199ba4be9ccfe38ff3e8c4602837481a93d94655aaf37afabcff61dee",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 27008,
+      "stderr_bytes": 0,
+      "case_id": "s3-encryption-secure",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-encryption-secure",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-encryption-secure"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.769,
+      "stdout": "raw/s3-encryption-secure-trivy.stdout",
+      "stderr": "raw/s3-encryption-secure-trivy.stderr",
+      "stdout_sha256": "c987fde5f079b04b846885e3f4c4da08490b8c935c1f59dac000de4006d0913f",
+      "stderr_sha256": "ece9ddc97b0009ad68fcf952a5bc9a3b925185aca36322051c584ec115119f47",
+      "stdout_bytes": 69899,
+      "stderr_bytes": 560,
+      "case_id": "s3-encryption-secure",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-encryption-unsafe",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 2.361,
+      "stdout": "raw/s3-encryption-unsafe-checkov.stdout",
+      "stderr": "raw/s3-encryption-unsafe-checkov.stderr",
+      "stdout_sha256": "060558440c0a0a0953c22db6e709c3d7f9885b47b7d8e0ddfe8584362166ed76",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 27014,
+      "stderr_bytes": 0,
+      "case_id": "s3-encryption-unsafe",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-encryption-unsafe",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-encryption-unsafe"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.774,
+      "stdout": "raw/s3-encryption-unsafe-trivy.stdout",
+      "stderr": "raw/s3-encryption-unsafe-trivy.stderr",
+      "stdout_sha256": "8aba0f7a3bda6d5509665f5c97501d1f2874a00a63b93da7b677ffdd5916579a",
+      "stderr_sha256": "82efba6f6acad88dcf8855b8ecd020669f49ce4b6ad562d57f26b37fabf947c0",
+      "stdout_bytes": 69895,
+      "stderr_bytes": 560,
+      "case_id": "s3-encryption-unsafe",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-public-read-acl-secure",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 0,
+      "error": null,
+      "duration_seconds": 2.343,
+      "stdout": "raw/s3-public-read-acl-secure-checkov.stdout",
+      "stderr": "raw/s3-public-read-acl-secure-checkov.stderr",
+      "stdout_sha256": "11448ae2e725a301992fb84474803ac3d89b75e396a5f618e8501225bda82441",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 27108,
+      "stderr_bytes": 0,
+      "case_id": "s3-public-read-acl-secure",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-public-read-acl-secure",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-public-read-acl-secure"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.753,
+      "stdout": "raw/s3-public-read-acl-secure-trivy.stdout",
+      "stderr": "raw/s3-public-read-acl-secure-trivy.stderr",
+      "stdout_sha256": "a85423195170bb99dc8cb8f10beb5021b937c70c71a350f5f80db0a18d874555",
+      "stderr_sha256": "f754360b19524dac9780e4b60a34b99b17a3435a6692f091e0999f060be366a6",
+      "stdout_bytes": 69904,
+      "stderr_bytes": 565,
+      "case_id": "s3-public-read-acl-secure",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-public-read-acl-unsafe",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 2.341,
+      "stdout": "raw/s3-public-read-acl-unsafe-checkov.stdout",
+      "stderr": "raw/s3-public-read-acl-unsafe-checkov.stderr",
+      "stdout_sha256": "1b8f73a87ac6f391460404911522e4a77afe9ccbdcd0d69a16d95ce610cffd10",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 27124,
+      "stderr_bytes": 0,
+      "case_id": "s3-public-read-acl-unsafe",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-public-read-acl-unsafe",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-public-read-acl-unsafe"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.77,
+      "stdout": "raw/s3-public-read-acl-unsafe-trivy.stdout",
+      "stderr": "raw/s3-public-read-acl-unsafe-trivy.stderr",
+      "stdout_sha256": "27cdf553be1903061c5d557e189f2aae675d8581182af46f062abc9f28d1d1cd",
+      "stderr_sha256": "3b620c5e1c261e0859d408b28cea531dba8268490cab7ef3eb092b39a0da39e9",
+      "stdout_bytes": 69904,
+      "stderr_bytes": 565,
+      "case_id": "s3-public-read-acl-unsafe",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-versioning-secure",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 0,
+      "error": null,
+      "duration_seconds": 2.341,
+      "stdout": "raw/s3-versioning-secure-checkov.stdout",
+      "stderr": "raw/s3-versioning-secure-checkov.stderr",
+      "stdout_sha256": "24fcfc6e90640a5fbd4db74027b9725a5030ee9c167f49d885ea5abf7a796734",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 27008,
+      "stderr_bytes": 0,
+      "case_id": "s3-versioning-secure",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-versioning-secure",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-versioning-secure"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.754,
+      "stdout": "raw/s3-versioning-secure-trivy.stdout",
+      "stderr": "raw/s3-versioning-secure-trivy.stderr",
+      "stdout_sha256": "c1c83c622d318b864df88f775ff0a4ff11f5dc7e680ce21c943704a1985b9fed",
+      "stderr_sha256": "c03d6dfde009e54b061ad9643ee6a379137554834c4ac024a538b17644147c41",
+      "stdout_bytes": 69899,
+      "stderr_bytes": 560,
+      "case_id": "s3-versioning-secure",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-versioning-unsafe",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 2.323,
+      "stdout": "raw/s3-versioning-unsafe-checkov.stdout",
+      "stderr": "raw/s3-versioning-unsafe-checkov.stderr",
+      "stdout_sha256": "00f8c0d75abeac1dadebcfaafb912e9c941edca11b2208dddb652c035ddffb6c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 27018,
+      "stderr_bytes": 0,
+      "case_id": "s3-versioning-unsafe",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-versioning-unsafe",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-versioning-unsafe"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.752,
+      "stdout": "raw/s3-versioning-unsafe-trivy.stdout",
+      "stderr": "raw/s3-versioning-unsafe-trivy.stderr",
+      "stdout_sha256": "590618cf9151c1c20f595494720ca7aa609bd03e323bbc68ab56e57f4d2c8735",
+      "stderr_sha256": "eaa7b087275d4a56485b6e06b82b386f51fc0647118b93cf47dc08adb57bd06a",
+      "stdout_bytes": 73034,
+      "stderr_bytes": 560,
+      "case_id": "s3-versioning-unsafe",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cloudtrail-log-validation-secure",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 0,
+      "error": null,
+      "duration_seconds": 2.3,
+      "stdout": "raw/cloudtrail-log-validation-secure-checkov.stdout",
+      "stderr": "raw/cloudtrail-log-validation-secure-checkov.stderr",
+      "stdout_sha256": "622d0eda52b6701d9bc8649468dac0e8ca8c80816c3a1629644b62c896af41db",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3264,
+      "stderr_bytes": 0,
+      "case_id": "cloudtrail-log-validation-secure",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-cloudtrail-log-validation-secure",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cloudtrail-log-validation-secure"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.772,
+      "stdout": "raw/cloudtrail-log-validation-secure-trivy.stdout",
+      "stderr": "raw/cloudtrail-log-validation-secure-trivy.stderr",
+      "stdout_sha256": "c2e7c190db32b38fc107976dfe37a317336b95032cf3d2bd63526bfc2ca8f09b",
+      "stderr_sha256": "84a105522377fddf6968e59fe239a2c3fced0250f0c4594e0603e72bc132b56d",
+      "stdout_bytes": 70397,
+      "stderr_bytes": 572,
+      "case_id": "cloudtrail-log-validation-secure",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cloudtrail-log-validation-unsafe",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 2.386,
+      "stdout": "raw/cloudtrail-log-validation-unsafe-checkov.stdout",
+      "stderr": "raw/cloudtrail-log-validation-unsafe-checkov.stderr",
+      "stdout_sha256": "e814a1a6a9eb1d3c771410dfcf8a90c05c92bb3d3f6217be1135005c77780ee2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3265,
+      "stderr_bytes": 0,
+      "case_id": "cloudtrail-log-validation-unsafe",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-cloudtrail-log-validation-unsafe",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cloudtrail-log-validation-unsafe"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.794,
+      "stdout": "raw/cloudtrail-log-validation-unsafe-trivy.stdout",
+      "stderr": "raw/cloudtrail-log-validation-unsafe-trivy.stderr",
+      "stdout_sha256": "ba6750c1ccb1c53c2b7d6b71a06fa9030dbde664c113098fc9bafd631c39895f",
+      "stderr_sha256": "ef9eef0e0f40b3bc3f2e74cc9fe796cd8db49995a1a1d4d6900ad1daf2218ac6",
+      "stdout_bytes": 74511,
+      "stderr_bytes": 572,
+      "case_id": "cloudtrail-log-validation-unsafe",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/lambda-xray-tracing-secure",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 0,
+      "error": null,
+      "duration_seconds": 2.32,
+      "stdout": "raw/lambda-xray-tracing-secure-checkov.stdout",
+      "stderr": "raw/lambda-xray-tracing-secure-checkov.stderr",
+      "stdout_sha256": "0c7b03d178c4dac46f8c8f542cf36a2f0e67e62f995fe6b616cb5a17319bbee8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3448,
+      "stderr_bytes": 0,
+      "case_id": "lambda-xray-tracing-secure",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-lambda-xray-tracing-secure",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/lambda-xray-tracing-secure"
+      ],
+      "returncode": 0,
+      "error": null,
+      "duration_seconds": 0.772,
+      "stdout": "raw/lambda-xray-tracing-secure-trivy.stdout",
+      "stderr": "raw/lambda-xray-tracing-secure-trivy.stderr",
+      "stdout_sha256": "bc20f1e5312a2251ac5e79a6da2c1c2ba9063ee366d0330676de40ef5d09a40a",
+      "stderr_sha256": "56aa248a100b9285aa6aeabed6c1f7a3b05db30b6243abd6533fea28b506fbb5",
+      "stdout_bytes": 56392,
+      "stderr_bytes": 566,
+      "case_id": "lambda-xray-tracing-secure",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/lambda-xray-tracing-unsafe",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 2.407,
+      "stdout": "raw/lambda-xray-tracing-unsafe-checkov.stdout",
+      "stderr": "raw/lambda-xray-tracing-unsafe-checkov.stderr",
+      "stdout_sha256": "6427850669604274bdb0c725b0b377785001dec9a6bdc726dd84183bdeee9c43",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3100,
+      "stderr_bytes": 0,
+      "case_id": "lambda-xray-tracing-unsafe",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-lambda-xray-tracing-unsafe",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/lambda-xray-tracing-unsafe"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.772,
+      "stdout": "raw/lambda-xray-tracing-unsafe-trivy.stdout",
+      "stderr": "raw/lambda-xray-tracing-unsafe-trivy.stderr",
+      "stdout_sha256": "67d0e76ef5732f88d58bb749b2a771ff41f0440ef4c25e886bab7382f2363fb4",
+      "stderr_sha256": "912928b0c54d92e26ae0d35e5cf7c2f89c89dface7dbef7476b232ff2530af71",
+      "stdout_bytes": 59977,
+      "stderr_bytes": 566,
+      "case_id": "lambda-xray-tracing-unsafe",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-block-public-acls-secure",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 0,
+      "error": null,
+      "duration_seconds": 2.401,
+      "stdout": "raw/s3-block-public-acls-secure-checkov.stdout",
+      "stderr": "raw/s3-block-public-acls-secure-checkov.stderr",
+      "stdout_sha256": "166129e6264ebcaaf62bfaa4a5e628a0cd4d91fc7fd9fcdb522f20cb8b047bed",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 27148,
+      "stderr_bytes": 0,
+      "case_id": "s3-block-public-acls-secure",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-block-public-acls-secure",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-block-public-acls-secure"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.772,
+      "stdout": "raw/s3-block-public-acls-secure-trivy.stdout",
+      "stderr": "raw/s3-block-public-acls-secure-trivy.stderr",
+      "stdout_sha256": "0b2d0a6dd34c275e74e738180caed258c7f456779413b494e5df2d18ce044fd4",
+      "stderr_sha256": "2c727b05ccd8b45220cac6ff97a71b28453d00f6bbb6ab39d4c3cf826f655906",
+      "stdout_bytes": 69906,
+      "stderr_bytes": 567,
+      "case_id": "s3-block-public-acls-secure",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-block-public-acls-unsafe",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 2.301,
+      "stdout": "raw/s3-block-public-acls-unsafe-checkov.stdout",
+      "stderr": "raw/s3-block-public-acls-unsafe-checkov.stderr",
+      "stdout_sha256": "d3469a85bfec7b7bccc764e3f1720072768e1452f1e74c0f91c02ef6105b5eee",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 27160,
+      "stderr_bytes": 0,
+      "case_id": "s3-block-public-acls-unsafe",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-block-public-acls-unsafe",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-block-public-acls-unsafe"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.752,
+      "stdout": "raw/s3-block-public-acls-unsafe-trivy.stdout",
+      "stderr": "raw/s3-block-public-acls-unsafe-trivy.stderr",
+      "stdout_sha256": "2ff04f39e97d01f9fc09460423913de86ffef6978da08a7f66c12323e61d0679",
+      "stderr_sha256": "f82b671ebdfdadb75f4a31c0887f51f61fc70239eabefd8b899005da61e01039",
+      "stdout_bytes": 73495,
+      "stderr_bytes": 567,
+      "case_id": "s3-block-public-acls-unsafe",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-block-public-policy-secure",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 0,
+      "error": null,
+      "duration_seconds": 2.26,
+      "stdout": "raw/s3-block-public-policy-secure-checkov.stdout",
+      "stderr": "raw/s3-block-public-policy-secure-checkov.stderr",
+      "stdout_sha256": "2af8239fa9a45ef751ac5017fca757db14809987689159650f2557587b6fcb64",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 27188,
+      "stderr_bytes": 0,
+      "case_id": "s3-block-public-policy-secure",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-block-public-policy-secure",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-block-public-policy-secure"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.791,
+      "stdout": "raw/s3-block-public-policy-secure-trivy.stdout",
+      "stderr": "raw/s3-block-public-policy-secure-trivy.stderr",
+      "stdout_sha256": "d43ad5899964d954ddb2f6e6982670e577106e3575b6e6bba089291eed8bc098",
+      "stderr_sha256": "329453ebee0197b763de49b7a1d812627e0ad249dfdd8d992c082986b5d8fc8b",
+      "stdout_bytes": 69908,
+      "stderr_bytes": 569,
+      "case_id": "s3-block-public-policy-secure",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-block-public-policy-unsafe",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 2.3,
+      "stdout": "raw/s3-block-public-policy-unsafe-checkov.stdout",
+      "stderr": "raw/s3-block-public-policy-unsafe-checkov.stderr",
+      "stdout_sha256": "de67e2e0d3cb043a010caa088e2d342e50285f6ed36c6aa70dbd784edf322984",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 27200,
+      "stderr_bytes": 0,
+      "case_id": "s3-block-public-policy-unsafe",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-block-public-policy-unsafe",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-block-public-policy-unsafe"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.792,
+      "stdout": "raw/s3-block-public-policy-unsafe-trivy.stdout",
+      "stderr": "raw/s3-block-public-policy-unsafe-trivy.stderr",
+      "stdout_sha256": "fd9c25dfe8b0dba438b56a256b0a91c49bead99ac1d2d0f477945327afc41018",
+      "stderr_sha256": "6b0d48039d8fe24187d1546bc6da3dd6481dcd0c3b38b7e57a86c0f4eff5232a",
+      "stdout_bytes": 73501,
+      "stderr_bytes": 569,
+      "case_id": "s3-block-public-policy-unsafe",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-ignore-public-acls-secure",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 0,
+      "error": null,
+      "duration_seconds": 2.324,
+      "stdout": "raw/s3-ignore-public-acls-secure-checkov.stdout",
+      "stderr": "raw/s3-ignore-public-acls-secure-checkov.stderr",
+      "stdout_sha256": "f8ab7a46b6e43da2226afb7f592130db82bbcaa4c4cb3ab1e26c8cff830e03f4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 27168,
+      "stderr_bytes": 0,
+      "case_id": "s3-ignore-public-acls-secure",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-ignore-public-acls-secure",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-ignore-public-acls-secure"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.77,
+      "stdout": "raw/s3-ignore-public-acls-secure-trivy.stdout",
+      "stderr": "raw/s3-ignore-public-acls-secure-trivy.stderr",
+      "stdout_sha256": "337a87951edfc72dbf049f77e3ad0b7093da354eb6524d274cb3af57275da450",
+      "stderr_sha256": "920d4b1fbfc0f42031b2e456126ec495758e5c324e20fe05648f6bdd2a880675",
+      "stdout_bytes": 69907,
+      "stderr_bytes": 568,
+      "case_id": "s3-ignore-public-acls-secure",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-ignore-public-acls-unsafe",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 2.344,
+      "stdout": "raw/s3-ignore-public-acls-unsafe-checkov.stdout",
+      "stderr": "raw/s3-ignore-public-acls-unsafe-checkov.stderr",
+      "stdout_sha256": "e9c59ddc52b96a222d1b14303848130cba99aaab391e7c03874cd7d352df3f58",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 27180,
+      "stderr_bytes": 0,
+      "case_id": "s3-ignore-public-acls-unsafe",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-ignore-public-acls-unsafe",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-ignore-public-acls-unsafe"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.771,
+      "stdout": "raw/s3-ignore-public-acls-unsafe-trivy.stdout",
+      "stderr": "raw/s3-ignore-public-acls-unsafe-trivy.stderr",
+      "stdout_sha256": "0d59c93f4e7bd40d1cc6112dd071af00b24e814bdc709c5c1092dadd658067a9",
+      "stderr_sha256": "1c24d0ba6089af086f26993761d3623b65f61f290804167215fff21823a5e411",
+      "stdout_bytes": 73497,
+      "stderr_bytes": 568,
+      "case_id": "s3-ignore-public-acls-unsafe",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-restrict-public-buckets-secure",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 0,
+      "error": null,
+      "duration_seconds": 2.282,
+      "stdout": "raw/s3-restrict-public-buckets-secure-checkov.stdout",
+      "stderr": "raw/s3-restrict-public-buckets-secure-checkov.stderr",
+      "stdout_sha256": "5b0177d4dbf899b8c83dca5f565285dab8b867e9e7c09b0b99cfb6df5968ac5f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 27268,
+      "stderr_bytes": 0,
+      "case_id": "s3-restrict-public-buckets-secure",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-restrict-public-buckets-secure",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-restrict-public-buckets-secure"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.769,
+      "stdout": "raw/s3-restrict-public-buckets-secure-trivy.stdout",
+      "stderr": "raw/s3-restrict-public-buckets-secure-trivy.stderr",
+      "stdout_sha256": "77c4d8f12b30ddda8c647fc68a91f71b6440fc2d11cbd4ae3bb462cc607627c6",
+      "stderr_sha256": "543cf48d0df062b69594750dc2d033f4953bfdfb43ef59ce8fde0ade771eecd7",
+      "stdout_bytes": 69912,
+      "stderr_bytes": 573,
+      "case_id": "s3-restrict-public-buckets-secure",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-restrict-public-buckets-unsafe",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 2.322,
+      "stdout": "raw/s3-restrict-public-buckets-unsafe-checkov.stdout",
+      "stderr": "raw/s3-restrict-public-buckets-unsafe-checkov.stderr",
+      "stdout_sha256": "db7dad704546429e8378d2308b94832a660b4224385f693daaf5f90660a9ca0c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 27280,
+      "stderr_bytes": 0,
+      "case_id": "s3-restrict-public-buckets-unsafe",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-restrict-public-buckets-unsafe",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-restrict-public-buckets-unsafe"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.771,
+      "stdout": "raw/s3-restrict-public-buckets-unsafe-trivy.stdout",
+      "stderr": "raw/s3-restrict-public-buckets-unsafe-trivy.stderr",
+      "stdout_sha256": "6a92628777d9a590e862e67e9f221854420a623dab2840296a50b626e77c2a7e",
+      "stderr_sha256": "9700c5b7f7f3a40f548019b631906c298d1117c2e89b6e1467c7f4a696fc5068",
+      "stdout_bytes": 73507,
+      "stderr_bytes": 573,
+      "case_id": "s3-restrict-public-buckets-unsafe",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-public-write-acl-secure",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 0,
+      "error": null,
+      "duration_seconds": 2.299,
+      "stdout": "raw/s3-public-write-acl-secure-checkov.stdout",
+      "stderr": "raw/s3-public-write-acl-secure-checkov.stderr",
+      "stdout_sha256": "9d04d1a1bf71655ae0d7b60d433e266887527daf250a72f1de6e985ee8bf0aa4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 27128,
+      "stderr_bytes": 0,
+      "case_id": "s3-public-write-acl-secure",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-public-write-acl-secure",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-public-write-acl-secure"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.791,
+      "stdout": "raw/s3-public-write-acl-secure-trivy.stdout",
+      "stderr": "raw/s3-public-write-acl-secure-trivy.stderr",
+      "stdout_sha256": "245e0c51dc4a493419c34b6138863dc8d45a7e7141abf1be8558219c355e5ddc",
+      "stderr_sha256": "8b97c2df320c114b4bcba2250de83f73a363290e64ced39a3b761f67d666ded0",
+      "stdout_bytes": 69905,
+      "stderr_bytes": 566,
+      "case_id": "s3-public-write-acl-secure",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-public-write-acl-unsafe",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 2.342,
+      "stdout": "raw/s3-public-write-acl-unsafe-checkov.stdout",
+      "stderr": "raw/s3-public-write-acl-unsafe-checkov.stderr",
+      "stdout_sha256": "7d99548992f7ddfea9c623df0a22a5a97185d487da0794037ed327e5d92a3e51",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 27156,
+      "stderr_bytes": 0,
+      "case_id": "s3-public-write-acl-unsafe",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-public-write-acl-unsafe",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-public-write-acl-unsafe"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.77,
+      "stdout": "raw/s3-public-write-acl-unsafe-trivy.stdout",
+      "stderr": "raw/s3-public-write-acl-unsafe-trivy.stderr",
+      "stdout_sha256": "5a91ba83ee3b7a429d76e4e18f65376a9131772523382b64f19d120b6e5c6016",
+      "stderr_sha256": "bf55a792863ab863d4d707701cf6534be846461f2b380ed66adecabdf0f8ed9d",
+      "stdout_bytes": 69905,
+      "stderr_bytes": 566,
+      "case_id": "s3-public-write-acl-unsafe",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/subnet-public-ip-secure",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 0,
+      "error": null,
+      "duration_seconds": 2.34,
+      "stdout": "raw/subnet-public-ip-secure-checkov.stdout",
+      "stderr": "raw/subnet-public-ip-secure-checkov.stderr",
+      "stdout_sha256": "ea62f752e0bd1c0167448e49ef3d45ac6684665f31fed560300a47b3d61397eb",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2772,
+      "stderr_bytes": 0,
+      "case_id": "subnet-public-ip-secure",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-subnet-public-ip-secure",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/subnet-public-ip-secure"
+      ],
+      "returncode": 0,
+      "error": null,
+      "duration_seconds": 0.733,
+      "stdout": "raw/subnet-public-ip-secure-trivy.stdout",
+      "stderr": "raw/subnet-public-ip-secure-trivy.stderr",
+      "stdout_sha256": "0d4af8e81d3693d165612255694746d9981c954172624e81216b9c898e19614e",
+      "stderr_sha256": "0e3ccdb0797fe9de5616fce4c9a83a4dd55d1d2ae98fd7308b267492ed8418c3",
+      "stdout_bytes": 75708,
+      "stderr_bytes": 563,
+      "case_id": "subnet-public-ip-secure",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/subnet-public-ip-unsafe",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 2.239,
+      "stdout": "raw/subnet-public-ip-unsafe-checkov.stdout",
+      "stderr": "raw/subnet-public-ip-unsafe-checkov.stderr",
+      "stdout_sha256": "f08ab873cc9aef1ad5c56c7364c7e8d52e96e0a79356155efd7c9eee40c6c9a1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 2771,
+      "stderr_bytes": 0,
+      "case_id": "subnet-public-ip-unsafe",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-subnet-public-ip-unsafe",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/subnet-public-ip-unsafe"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.752,
+      "stdout": "raw/subnet-public-ip-unsafe-trivy.stdout",
+      "stderr": "raw/subnet-public-ip-unsafe-trivy.stderr",
+      "stdout_sha256": "d90e99a9d8a81aa331d02eab3be3b1e07ca8e1d66268a2665a0e75bea86ffac7",
+      "stderr_sha256": "df0f5b00ce844108684c59784d621345acf492460a2583630e588e29bdbcdd58",
+      "stdout_bytes": 78564,
+      "stderr_bytes": 563,
+      "case_id": "subnet-public-ip-unsafe",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-encryption-default-accepted",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 0,
+      "error": null,
+      "duration_seconds": 2.34,
+      "stdout": "raw/s3-encryption-default-accepted-checkov.stdout",
+      "stderr": "raw/s3-encryption-default-accepted-checkov.stderr",
+      "stdout_sha256": "9469c1404e1be74619084a525b0144d5dff17c42d78deb0815467cf5175e4260",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 25486,
+      "stderr_bytes": 0,
+      "case_id": "s3-encryption-default-accepted",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-encryption-default-accepted",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-encryption-default-accepted"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.751,
+      "stdout": "raw/s3-encryption-default-accepted-trivy.stdout",
+      "stderr": "raw/s3-encryption-default-accepted-trivy.stderr",
+      "stdout_sha256": "81033217af54d9a88612735a0c585db955cd947fdf3684eef9b9dd6aea74f2f8",
+      "stderr_sha256": "0f3a69cf1090ad5495095801a2dcc05488570022945e99783144692145376b36",
+      "stdout_bytes": 67986,
+      "stderr_bytes": 570,
+      "case_id": "s3-encryption-default-accepted",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/lambda-xray-passthrough-accepted",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 0,
+      "error": null,
+      "duration_seconds": 2.322,
+      "stdout": "raw/lambda-xray-passthrough-accepted-checkov.stdout",
+      "stderr": "raw/lambda-xray-passthrough-accepted-checkov.stderr",
+      "stdout_sha256": "8e3660312145dc88d9679cec8defd0ae47d0c3438f86f3418f7e0e7e30b8039e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 3465,
+      "stderr_bytes": 0,
+      "case_id": "lambda-xray-passthrough-accepted",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-lambda-xray-passthrough-accepted",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/lambda-xray-passthrough-accepted"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.812,
+      "stdout": "raw/lambda-xray-passthrough-accepted-trivy.stdout",
+      "stderr": "raw/lambda-xray-passthrough-accepted-trivy.stderr",
+      "stdout_sha256": "5cd94b912401f5f6bf76d5ca7e0ef6bcc93f4996676d78b6708b935e403ef87c",
+      "stderr_sha256": "41356193524eec2dfabe1d36f8fa33b0f79ac9e0a0e6c3e80aac1111ebcb0171",
+      "stdout_bytes": 61626,
+      "stderr_bytes": 572,
+      "case_id": "lambda-xray-passthrough-accepted",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-public-read-acl-unblocked-unsafe",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 2.299,
+      "stdout": "raw/s3-public-read-acl-unblocked-unsafe-checkov.stdout",
+      "stderr": "raw/s3-public-read-acl-unblocked-unsafe-checkov.stderr",
+      "stdout_sha256": "62a4dfbc6c9fef5d217a376ba65bdc65c61aa2eebce64ebb220fdcf207f7bbf4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 27344,
+      "stderr_bytes": 0,
+      "case_id": "s3-public-read-acl-unblocked-unsafe",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-public-read-acl-unblocked-unsafe",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-public-read-acl-unblocked-unsafe"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.811,
+      "stdout": "raw/s3-public-read-acl-unblocked-unsafe-trivy.stdout",
+      "stderr": "raw/s3-public-read-acl-unblocked-unsafe-trivy.stderr",
+      "stdout_sha256": "45fc03238f3c20e8daebe995a6e8fd592108c7c37db9043847191d443780f2b5",
+      "stderr_sha256": "bf199072751607b201d2fafbc86a2265e9491acdeb9496e49a0c53b74a737474",
+      "stdout_bytes": 86452,
+      "stderr_bytes": 575,
+      "case_id": "s3-public-read-acl-unblocked-unsafe",
+      "scanner": "trivy"
+    },
+    {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/checkov",
+        "--config-file",
+        "/tmp/scf-scanner-comparison-gqhnqek_/checkov.yml",
+        "--directory",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-public-write-acl-unblocked-unsafe",
+        "--framework",
+        "terraform",
+        "--check",
+        "CKV_AWS_130,CKV_AWS_19,CKV_AWS_20,CKV_AWS_21,CKV_AWS_36,CKV_AWS_50,CKV_AWS_53,CKV_AWS_54,CKV_AWS_55,CKV_AWS_56,CKV_AWS_57",
+        "--output",
+        "json",
+        "--skip-download",
+        "--download-external-modules",
+        "false"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 2.36,
+      "stdout": "raw/s3-public-write-acl-unblocked-unsafe-checkov.stdout",
+      "stderr": "raw/s3-public-write-acl-unblocked-unsafe-checkov.stderr",
+      "stdout_sha256": "ea376cbb17cb85e018e6449f76be2a5ee847285241343d190922a0730d4dc544",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 27376,
+      "stderr_bytes": 0,
+      "case_id": "s3-public-write-acl-unblocked-unsafe",
+      "scanner": "checkov"
+    },
+    {
+      "command": [
+        "/home/runner/work/_temp/portfolio-bin/trivy",
+        "--config",
+        "",
+        "--cache-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/cache-s3-public-write-acl-unblocked-unsafe",
+        "config",
+        "--format",
+        "json",
+        "--include-non-failures",
+        "--exit-code",
+        "1",
+        "--skip-check-update",
+        "--disable-telemetry",
+        "--skip-version-check",
+        "--ignorefile",
+        "",
+        "--module-dir",
+        "/tmp/scf-scanner-comparison-gqhnqek_/empty-trivy-modules",
+        "--misconfig-scanners",
+        "terraform",
+        "/tmp/scf-scanner-comparison-gqhnqek_/s3-public-write-acl-unblocked-unsafe"
+      ],
+      "returncode": 1,
+      "error": null,
+      "duration_seconds": 0.775,
+      "stdout": "raw/s3-public-write-acl-unblocked-unsafe-trivy.stdout",
+      "stderr": "raw/s3-public-write-acl-unblocked-unsafe-trivy.stderr",
+      "stdout_sha256": "92b37baff5ac80608ba097e822b52edb33e8bdb8de88b305462f137622244dc5",
+      "stderr_sha256": "97a59db69a8c443b5cce9264b3b2d00c8ee7bd6dd08738b02acdef309245b0f8",
+      "stdout_bytes": 86471,
+      "stderr_bytes": 576,
+      "case_id": "s3-public-write-acl-unblocked-unsafe",
+      "scanner": "trivy"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "s3-encryption-secure",
+      "control_id": "CKV_AWS_19",
+      "kind": "secure",
+      "expected_status": "PASS",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_19",
+        "status": "PASS",
+        "resource": "aws_s3_bucket.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [],
+      "trivy_aggregate": [],
+      "trivy_other_targets": [],
+      "coverage_status": "coverage_gap",
+      "reason": "No supported candidate mapping is declared.",
+      "all_checkov_counts": {
+        "PASS": 8
+      },
+      "all_trivy_counts": {
+        "PASS": 59,
+        "FAIL": 2
+      }
+    },
+    {
+      "case_id": "s3-encryption-unsafe",
+      "control_id": "CKV_AWS_19",
+      "kind": "unsafe",
+      "expected_status": "FAIL",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_19",
+        "status": "FAIL",
+        "resource": "aws_s3_bucket.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [],
+      "trivy_aggregate": [],
+      "trivy_other_targets": [],
+      "coverage_status": "coverage_gap",
+      "reason": "No supported candidate mapping is declared.",
+      "all_checkov_counts": {
+        "PASS": 7,
+        "FAIL": 1
+      },
+      "all_trivy_counts": {
+        "PASS": 59,
+        "FAIL": 2
+      }
+    },
+    {
+      "case_id": "s3-public-read-acl-secure",
+      "control_id": "CKV_AWS_20",
+      "kind": "secure",
+      "expected_status": "PASS",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket_acl.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_20",
+        "status": "PASS",
+        "resource": "aws_s3_bucket.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [],
+      "trivy_aggregate": [
+        {
+          "check_id": "AVD-AWS-0092",
+          "status": "PASS",
+          "resource": null,
+          "source_file": null
+        }
+      ],
+      "trivy_other_targets": [],
+      "coverage_status": "coverage_unproven",
+      "reason": "Only aggregate candidate results were emitted; target attribution is absent.",
+      "all_checkov_counts": {
+        "PASS": 8
+      },
+      "all_trivy_counts": {
+        "PASS": 59,
+        "FAIL": 2
+      }
+    },
+    {
+      "case_id": "s3-public-read-acl-unsafe",
+      "control_id": "CKV_AWS_20",
+      "kind": "unsafe",
+      "expected_status": "FAIL",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket_acl.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_20",
+        "status": "FAIL",
+        "resource": "aws_s3_bucket.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [],
+      "trivy_aggregate": [
+        {
+          "check_id": "AVD-AWS-0092",
+          "status": "PASS",
+          "resource": null,
+          "source_file": null
+        }
+      ],
+      "trivy_other_targets": [],
+      "coverage_status": "coverage_unproven",
+      "reason": "Only aggregate candidate results were emitted; target attribution is absent.",
+      "all_checkov_counts": {
+        "PASS": 7,
+        "FAIL": 1
+      },
+      "all_trivy_counts": {
+        "PASS": 59,
+        "FAIL": 2
+      }
+    },
+    {
+      "case_id": "s3-versioning-secure",
+      "control_id": "CKV_AWS_21",
+      "kind": "secure",
+      "expected_status": "PASS",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket_versioning.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_21",
+        "status": "PASS",
+        "resource": "aws_s3_bucket.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [],
+      "trivy_aggregate": [
+        {
+          "check_id": "AVD-AWS-0090",
+          "status": "PASS",
+          "resource": null,
+          "source_file": null
+        }
+      ],
+      "trivy_other_targets": [],
+      "coverage_status": "coverage_unproven",
+      "reason": "Only aggregate candidate results were emitted; target attribution is absent.",
+      "all_checkov_counts": {
+        "PASS": 8
+      },
+      "all_trivy_counts": {
+        "PASS": 59,
+        "FAIL": 2
+      }
+    },
+    {
+      "case_id": "s3-versioning-unsafe",
+      "control_id": "CKV_AWS_21",
+      "kind": "unsafe",
+      "expected_status": "FAIL",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket_versioning.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_21",
+        "status": "FAIL",
+        "resource": "aws_s3_bucket.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [
+        {
+          "check_id": "AVD-AWS-0090",
+          "status": "FAIL",
+          "resource": "aws_s3_bucket_versioning.subject",
+          "source_file": "main.tf"
+        }
+      ],
+      "trivy_aggregate": [],
+      "trivy_other_targets": [],
+      "coverage_status": "exact_observation",
+      "reason": "Expected FAIL observed for the exact candidate check, resource, and file.",
+      "all_checkov_counts": {
+        "PASS": 7,
+        "FAIL": 1
+      },
+      "all_trivy_counts": {
+        "PASS": 58,
+        "FAIL": 3
+      }
+    },
+    {
+      "case_id": "cloudtrail-log-validation-secure",
+      "control_id": "CKV_AWS_36",
+      "kind": "secure",
+      "expected_status": "PASS",
+      "resource": "aws_cloudtrail.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_cloudtrail.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_36",
+        "status": "PASS",
+        "resource": "aws_cloudtrail.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [],
+      "trivy_aggregate": [
+        {
+          "check_id": "AVD-AWS-0016",
+          "status": "PASS",
+          "resource": null,
+          "source_file": null
+        }
+      ],
+      "trivy_other_targets": [],
+      "coverage_status": "coverage_unproven",
+      "reason": "Only aggregate candidate results were emitted; target attribution is absent.",
+      "all_checkov_counts": {
+        "PASS": 1
+      },
+      "all_trivy_counts": {
+        "PASS": 55,
+        "FAIL": 2
+      }
+    },
+    {
+      "case_id": "cloudtrail-log-validation-unsafe",
+      "control_id": "CKV_AWS_36",
+      "kind": "unsafe",
+      "expected_status": "FAIL",
+      "resource": "aws_cloudtrail.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_cloudtrail.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_36",
+        "status": "FAIL",
+        "resource": "aws_cloudtrail.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [
+        {
+          "check_id": "AVD-AWS-0016",
+          "status": "FAIL",
+          "resource": "aws_cloudtrail.subject",
+          "source_file": "main.tf"
+        }
+      ],
+      "trivy_aggregate": [],
+      "trivy_other_targets": [],
+      "coverage_status": "exact_observation",
+      "reason": "Expected FAIL observed for the exact candidate check, resource, and file.",
+      "all_checkov_counts": {
+        "FAIL": 1
+      },
+      "all_trivy_counts": {
+        "PASS": 54,
+        "FAIL": 3
+      }
+    },
+    {
+      "case_id": "lambda-xray-tracing-secure",
+      "control_id": "CKV_AWS_50",
+      "kind": "secure",
+      "expected_status": "PASS",
+      "resource": "aws_lambda_function.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_lambda_function.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_50",
+        "status": "PASS",
+        "resource": "aws_lambda_function.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [],
+      "trivy_aggregate": [
+        {
+          "check_id": "AVD-AWS-0066",
+          "status": "PASS",
+          "resource": null,
+          "source_file": null
+        }
+      ],
+      "trivy_other_targets": [],
+      "coverage_status": "coverage_unproven",
+      "reason": "Only aggregate candidate results were emitted; target attribution is absent.",
+      "all_checkov_counts": {
+        "PASS": 1
+      },
+      "all_trivy_counts": {
+        "PASS": 53
+      }
+    },
+    {
+      "case_id": "lambda-xray-tracing-unsafe",
+      "control_id": "CKV_AWS_50",
+      "kind": "unsafe",
+      "expected_status": "FAIL",
+      "resource": "aws_lambda_function.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_lambda_function.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_50",
+        "status": "FAIL",
+        "resource": "aws_lambda_function.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [
+        {
+          "check_id": "AVD-AWS-0066",
+          "status": "FAIL",
+          "resource": "aws_lambda_function.subject",
+          "source_file": "main.tf"
+        }
+      ],
+      "trivy_aggregate": [],
+      "trivy_other_targets": [],
+      "coverage_status": "exact_observation",
+      "reason": "Expected FAIL observed for the exact candidate check, resource, and file.",
+      "all_checkov_counts": {
+        "FAIL": 1
+      },
+      "all_trivy_counts": {
+        "PASS": 52,
+        "FAIL": 1
+      }
+    },
+    {
+      "case_id": "s3-block-public-acls-secure",
+      "control_id": "CKV_AWS_53",
+      "kind": "secure",
+      "expected_status": "PASS",
+      "resource": "aws_s3_bucket_public_access_block.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket_public_access_block.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_53",
+        "status": "PASS",
+        "resource": "aws_s3_bucket_public_access_block.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [],
+      "trivy_aggregate": [
+        {
+          "check_id": "AVD-AWS-0086",
+          "status": "PASS",
+          "resource": null,
+          "source_file": null
+        }
+      ],
+      "trivy_other_targets": [],
+      "coverage_status": "coverage_unproven",
+      "reason": "Only aggregate candidate results were emitted; target attribution is absent.",
+      "all_checkov_counts": {
+        "PASS": 8
+      },
+      "all_trivy_counts": {
+        "PASS": 59,
+        "FAIL": 2
+      }
+    },
+    {
+      "case_id": "s3-block-public-acls-unsafe",
+      "control_id": "CKV_AWS_53",
+      "kind": "unsafe",
+      "expected_status": "FAIL",
+      "resource": "aws_s3_bucket_public_access_block.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket_public_access_block.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_53",
+        "status": "FAIL",
+        "resource": "aws_s3_bucket_public_access_block.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [
+        {
+          "check_id": "AVD-AWS-0086",
+          "status": "FAIL",
+          "resource": "aws_s3_bucket_public_access_block.subject",
+          "source_file": "main.tf"
+        }
+      ],
+      "trivy_aggregate": [],
+      "trivy_other_targets": [],
+      "coverage_status": "exact_observation",
+      "reason": "Expected FAIL observed for the exact candidate check, resource, and file.",
+      "all_checkov_counts": {
+        "PASS": 7,
+        "FAIL": 1
+      },
+      "all_trivy_counts": {
+        "PASS": 58,
+        "FAIL": 3
+      }
+    },
+    {
+      "case_id": "s3-block-public-policy-secure",
+      "control_id": "CKV_AWS_54",
+      "kind": "secure",
+      "expected_status": "PASS",
+      "resource": "aws_s3_bucket_public_access_block.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket_public_access_block.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_54",
+        "status": "PASS",
+        "resource": "aws_s3_bucket_public_access_block.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [],
+      "trivy_aggregate": [
+        {
+          "check_id": "AVD-AWS-0087",
+          "status": "PASS",
+          "resource": null,
+          "source_file": null
+        }
+      ],
+      "trivy_other_targets": [],
+      "coverage_status": "coverage_unproven",
+      "reason": "Only aggregate candidate results were emitted; target attribution is absent.",
+      "all_checkov_counts": {
+        "PASS": 8
+      },
+      "all_trivy_counts": {
+        "PASS": 59,
+        "FAIL": 2
+      }
+    },
+    {
+      "case_id": "s3-block-public-policy-unsafe",
+      "control_id": "CKV_AWS_54",
+      "kind": "unsafe",
+      "expected_status": "FAIL",
+      "resource": "aws_s3_bucket_public_access_block.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket_public_access_block.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_54",
+        "status": "FAIL",
+        "resource": "aws_s3_bucket_public_access_block.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [
+        {
+          "check_id": "AVD-AWS-0087",
+          "status": "FAIL",
+          "resource": "aws_s3_bucket_public_access_block.subject",
+          "source_file": "main.tf"
+        }
+      ],
+      "trivy_aggregate": [],
+      "trivy_other_targets": [],
+      "coverage_status": "exact_observation",
+      "reason": "Expected FAIL observed for the exact candidate check, resource, and file.",
+      "all_checkov_counts": {
+        "PASS": 7,
+        "FAIL": 1
+      },
+      "all_trivy_counts": {
+        "PASS": 58,
+        "FAIL": 3
+      }
+    },
+    {
+      "case_id": "s3-ignore-public-acls-secure",
+      "control_id": "CKV_AWS_55",
+      "kind": "secure",
+      "expected_status": "PASS",
+      "resource": "aws_s3_bucket_public_access_block.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket_public_access_block.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_55",
+        "status": "PASS",
+        "resource": "aws_s3_bucket_public_access_block.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [],
+      "trivy_aggregate": [
+        {
+          "check_id": "AVD-AWS-0091",
+          "status": "PASS",
+          "resource": null,
+          "source_file": null
+        }
+      ],
+      "trivy_other_targets": [],
+      "coverage_status": "coverage_unproven",
+      "reason": "Only aggregate candidate results were emitted; target attribution is absent.",
+      "all_checkov_counts": {
+        "PASS": 8
+      },
+      "all_trivy_counts": {
+        "PASS": 59,
+        "FAIL": 2
+      }
+    },
+    {
+      "case_id": "s3-ignore-public-acls-unsafe",
+      "control_id": "CKV_AWS_55",
+      "kind": "unsafe",
+      "expected_status": "FAIL",
+      "resource": "aws_s3_bucket_public_access_block.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket_public_access_block.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_55",
+        "status": "FAIL",
+        "resource": "aws_s3_bucket_public_access_block.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [
+        {
+          "check_id": "AVD-AWS-0091",
+          "status": "FAIL",
+          "resource": "aws_s3_bucket_public_access_block.subject",
+          "source_file": "main.tf"
+        }
+      ],
+      "trivy_aggregate": [],
+      "trivy_other_targets": [],
+      "coverage_status": "exact_observation",
+      "reason": "Expected FAIL observed for the exact candidate check, resource, and file.",
+      "all_checkov_counts": {
+        "PASS": 7,
+        "FAIL": 1
+      },
+      "all_trivy_counts": {
+        "PASS": 58,
+        "FAIL": 3
+      }
+    },
+    {
+      "case_id": "s3-restrict-public-buckets-secure",
+      "control_id": "CKV_AWS_56",
+      "kind": "secure",
+      "expected_status": "PASS",
+      "resource": "aws_s3_bucket_public_access_block.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket_public_access_block.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_56",
+        "status": "PASS",
+        "resource": "aws_s3_bucket_public_access_block.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [],
+      "trivy_aggregate": [
+        {
+          "check_id": "AVD-AWS-0093",
+          "status": "PASS",
+          "resource": null,
+          "source_file": null
+        }
+      ],
+      "trivy_other_targets": [],
+      "coverage_status": "coverage_unproven",
+      "reason": "Only aggregate candidate results were emitted; target attribution is absent.",
+      "all_checkov_counts": {
+        "PASS": 8
+      },
+      "all_trivy_counts": {
+        "PASS": 59,
+        "FAIL": 2
+      }
+    },
+    {
+      "case_id": "s3-restrict-public-buckets-unsafe",
+      "control_id": "CKV_AWS_56",
+      "kind": "unsafe",
+      "expected_status": "FAIL",
+      "resource": "aws_s3_bucket_public_access_block.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket_public_access_block.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_56",
+        "status": "FAIL",
+        "resource": "aws_s3_bucket_public_access_block.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [
+        {
+          "check_id": "AVD-AWS-0093",
+          "status": "FAIL",
+          "resource": "aws_s3_bucket_public_access_block.subject",
+          "source_file": "main.tf"
+        }
+      ],
+      "trivy_aggregate": [],
+      "trivy_other_targets": [],
+      "coverage_status": "exact_observation",
+      "reason": "Expected FAIL observed for the exact candidate check, resource, and file.",
+      "all_checkov_counts": {
+        "PASS": 7,
+        "FAIL": 1
+      },
+      "all_trivy_counts": {
+        "PASS": 58,
+        "FAIL": 3
+      }
+    },
+    {
+      "case_id": "s3-public-write-acl-secure",
+      "control_id": "CKV_AWS_57",
+      "kind": "secure",
+      "expected_status": "PASS",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket_acl.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_57",
+        "status": "PASS",
+        "resource": "aws_s3_bucket.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [],
+      "trivy_aggregate": [
+        {
+          "check_id": "AVD-AWS-0092",
+          "status": "PASS",
+          "resource": null,
+          "source_file": null
+        }
+      ],
+      "trivy_other_targets": [],
+      "coverage_status": "coverage_unproven",
+      "reason": "Only aggregate candidate results were emitted; target attribution is absent.",
+      "all_checkov_counts": {
+        "PASS": 8
+      },
+      "all_trivy_counts": {
+        "PASS": 59,
+        "FAIL": 2
+      }
+    },
+    {
+      "case_id": "s3-public-write-acl-unsafe",
+      "control_id": "CKV_AWS_57",
+      "kind": "unsafe",
+      "expected_status": "FAIL",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket_acl.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_57",
+        "status": "FAIL",
+        "resource": "aws_s3_bucket.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [],
+      "trivy_aggregate": [
+        {
+          "check_id": "AVD-AWS-0092",
+          "status": "PASS",
+          "resource": null,
+          "source_file": null
+        }
+      ],
+      "trivy_other_targets": [],
+      "coverage_status": "coverage_unproven",
+      "reason": "Only aggregate candidate results were emitted; target attribution is absent.",
+      "all_checkov_counts": {
+        "PASS": 6,
+        "FAIL": 2
+      },
+      "all_trivy_counts": {
+        "PASS": 59,
+        "FAIL": 2
+      }
+    },
+    {
+      "case_id": "subnet-public-ip-secure",
+      "control_id": "CKV_AWS_130",
+      "kind": "secure",
+      "expected_status": "PASS",
+      "resource": "aws_subnet.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_subnet.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_130",
+        "status": "PASS",
+        "resource": "aws_subnet.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [],
+      "trivy_aggregate": [
+        {
+          "check_id": "AVD-AWS-0164",
+          "status": "PASS",
+          "resource": null,
+          "source_file": null
+        }
+      ],
+      "trivy_other_targets": [],
+      "coverage_status": "coverage_unproven",
+      "reason": "Only aggregate candidate results were emitted; target attribution is absent.",
+      "all_checkov_counts": {
+        "PASS": 1
+      },
+      "all_trivy_counts": {
+        "PASS": 71
+      }
+    },
+    {
+      "case_id": "subnet-public-ip-unsafe",
+      "control_id": "CKV_AWS_130",
+      "kind": "unsafe",
+      "expected_status": "FAIL",
+      "resource": "aws_subnet.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_subnet.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_130",
+        "status": "FAIL",
+        "resource": "aws_subnet.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [
+        {
+          "check_id": "AVD-AWS-0164",
+          "status": "FAIL",
+          "resource": "aws_subnet.subject",
+          "source_file": "main.tf"
+        }
+      ],
+      "trivy_aggregate": [],
+      "trivy_other_targets": [],
+      "coverage_status": "exact_observation",
+      "reason": "Expected FAIL observed for the exact candidate check, resource, and file.",
+      "all_checkov_counts": {
+        "FAIL": 1
+      },
+      "all_trivy_counts": {
+        "PASS": 70,
+        "FAIL": 1
+      }
+    },
+    {
+      "case_id": "s3-encryption-default-accepted",
+      "control_id": "CKV_AWS_19",
+      "kind": "secure",
+      "expected_status": "PASS",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_19",
+        "status": "PASS",
+        "resource": "aws_s3_bucket.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [],
+      "trivy_aggregate": [],
+      "trivy_other_targets": [],
+      "coverage_status": "coverage_gap",
+      "reason": "No supported candidate mapping is declared.",
+      "all_checkov_counts": {
+        "PASS": 8
+      },
+      "all_trivy_counts": {
+        "PASS": 59,
+        "FAIL": 2
+      }
+    },
+    {
+      "case_id": "lambda-xray-passthrough-accepted",
+      "control_id": "CKV_AWS_50",
+      "kind": "secure",
+      "expected_status": "PASS",
+      "resource": "aws_lambda_function.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_lambda_function.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_50",
+        "status": "PASS",
+        "resource": "aws_lambda_function.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [
+        {
+          "check_id": "AVD-AWS-0066",
+          "status": "FAIL",
+          "resource": "aws_lambda_function.subject",
+          "source_file": "main.tf"
+        }
+      ],
+      "trivy_aggregate": [],
+      "trivy_other_targets": [],
+      "coverage_status": "coverage_gap",
+      "reason": "The exact target result disagrees with the baseline expectation or is excepted.",
+      "all_checkov_counts": {
+        "PASS": 1
+      },
+      "all_trivy_counts": {
+        "PASS": 52,
+        "FAIL": 1
+      }
+    },
+    {
+      "case_id": "s3-public-read-acl-unblocked-unsafe",
+      "control_id": "CKV_AWS_20",
+      "kind": "unsafe",
+      "expected_status": "FAIL",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket_acl.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_20",
+        "status": "FAIL",
+        "resource": "aws_s3_bucket.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [
+        {
+          "check_id": "AVD-AWS-0092",
+          "status": "FAIL",
+          "resource": "aws_s3_bucket_acl.subject",
+          "source_file": "main.tf"
+        }
+      ],
+      "trivy_aggregate": [],
+      "trivy_other_targets": [],
+      "coverage_status": "exact_observation",
+      "reason": "Expected FAIL observed for the exact candidate check, resource, and file.",
+      "all_checkov_counts": {
+        "PASS": 3,
+        "FAIL": 5
+      },
+      "all_trivy_counts": {
+        "PASS": 54,
+        "FAIL": 7
+      }
+    },
+    {
+      "case_id": "s3-public-write-acl-unblocked-unsafe",
+      "control_id": "CKV_AWS_57",
+      "kind": "unsafe",
+      "expected_status": "FAIL",
+      "resource": "aws_s3_bucket.subject",
+      "source_file": "main.tf",
+      "trivy_resource": "aws_s3_bucket_acl.subject",
+      "trivy_source_file": "main.tf",
+      "checkov": {
+        "check_id": "CKV_AWS_57",
+        "status": "FAIL",
+        "resource": "aws_s3_bucket.subject",
+        "source_file": "main.tf"
+      },
+      "trivy_exact": [
+        {
+          "check_id": "AVD-AWS-0092",
+          "status": "FAIL",
+          "resource": "aws_s3_bucket_acl.subject",
+          "source_file": "main.tf"
+        }
+      ],
+      "trivy_aggregate": [],
+      "trivy_other_targets": [],
+      "coverage_status": "exact_observation",
+      "reason": "Expected FAIL observed for the exact candidate check, resource, and file.",
+      "all_checkov_counts": {
+        "PASS": 2,
+        "FAIL": 6
+      },
+      "all_trivy_counts": {
+        "PASS": 54,
+        "FAIL": 7
+      }
+    }
+  ],
+  "controls": [
+    {
+      "id": "CKV_AWS_19",
+      "title": "S3 encryption algorithm policy",
+      "trivy_ids": [
+        "AVD-AWS-0088"
+      ],
+      "mapping_status": "unsupported",
+      "mapping_note": "The pinned Checkov graph accepts absent encryption configuration, consistent with current S3 default encryption. The negative uses explicit NONE: parseable HCL but not a provider-valid deployment. AVD-AWS-0088 is deprecated; a missing Trivy evaluation is a coverage gap, never PASS. AVD-AWS-0132 requires a customer-managed key and is not equivalent to this AES256 policy. Observed with Trivy 0.76.2 embedded nondeprecated checks: AWS-0088 is absent on AES256, NONE, and omitted-encryption fixtures. No active equivalent is demonstrated. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/graph_checks/aws/S3BucketEncryption.yaml",
+        "https://avd.aquasec.com/misconfig/aws/s3/avd-aws-0088/"
+      ],
+      "cases_observed": 3,
+      "case_status_counts": {
+        "coverage_gap": 3
+      },
+      "exact_positive_observations": 0,
+      "exact_negative_observations": 0,
+      "fixture_parity_demonstrated": false,
+      "coverage_status": "gap_or_unproven"
+    },
+    {
+      "id": "CKV_AWS_20",
+      "title": "S3 public read ACL",
+      "trivy_ids": [
+        "AVD-AWS-0092"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "Trivy AVD-AWS-0092 covers public ACL access and is also the candidate for CKV_AWS_57. Each behavior has its own fixture pair; matching names or totals does not establish broader equivalence. Public-access-block settings remain true, so this probes declared ACL policy, not demonstrated public reachability. Observed: with public ACLs ignored, Checkov rejects public-read while Trivy emits only an unscoped AWS-0092 PASS; the additional unblocked ACL variant produces AWS-0092 FAIL on aws_s3_bucket_acl.subject. These policies differ in context. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/graph_checks/aws/S3PublicACLRead.yaml",
+        "https://avd.aquasec.com/misconfig/aws/s3/avd-aws-0092/"
+      ],
+      "cases_observed": 3,
+      "case_status_counts": {
+        "coverage_unproven": 2,
+        "exact_observation": 1
+      },
+      "exact_positive_observations": 0,
+      "exact_negative_observations": 1,
+      "fixture_parity_demonstrated": false,
+      "coverage_status": "gap_or_unproven"
+    },
+    {
+      "id": "CKV_AWS_21",
+      "title": "S3 versioning",
+      "trivy_ids": [
+        "AVD-AWS-0090"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "Fixtures use a separate aws_s3_bucket_versioning resource linked to the exact target bucket. Versioning policy is evaluated independently from unrelated bucket findings. Observed Trivy failure attaches to aws_s3_bucket_versioning.subject rather than the bucket, so cases name both exact native resource addresses. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/graph_checks/aws/S3BucketVersioning.yaml",
+        "https://avd.aquasec.com/misconfig/aws/s3/avd-aws-0090/"
+      ],
+      "cases_observed": 2,
+      "case_status_counts": {
+        "coverage_unproven": 1,
+        "exact_observation": 1
+      },
+      "exact_positive_observations": 0,
+      "exact_negative_observations": 1,
+      "fixture_parity_demonstrated": false,
+      "coverage_status": "gap_or_unproven"
+    },
+    {
+      "id": "CKV_AWS_36",
+      "title": "CloudTrail log file validation",
+      "trivy_ids": [
+        "AVD-AWS-0016"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "Only the enable_log_file_validation declaration is changed. This is static configuration evidence, not a delivered-log integrity verification. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/resource/aws/CloudtrailLogValidation.py",
+        "https://avd.aquasec.com/misconfig/aws/cloudtrail/avd-aws-0016/"
+      ],
+      "cases_observed": 2,
+      "case_status_counts": {
+        "coverage_unproven": 1,
+        "exact_observation": 1
+      },
+      "exact_positive_observations": 0,
+      "exact_negative_observations": 1,
+      "fixture_parity_demonstrated": false,
+      "coverage_status": "gap_or_unproven"
+    },
+    {
+      "id": "CKV_AWS_50",
+      "title": "Lambda X-Ray tracing",
+      "trivy_ids": [
+        "AVD-AWS-0066"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "CKV_AWS_50 is Lambda X-Ray tracing, not multi-region CloudTrail (that is CKV_AWS_67 and is outside the selected 11). Pinned Checkov accepts Active and PassThrough; the additional PassThrough fixture probes semantic differences instead of inferring equivalence from the Active/missing pair. No Lambda archive is supplied. Observed: the omitted-tracing case fails both selected checks, but PassThrough passes Checkov and fails Trivy. A passing Active pair alone would hide this difference. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/resource/aws/LambdaXrayEnabled.py",
+        "https://avd.aquasec.com/misconfig/aws/lambda/avd-aws-0066/"
+      ],
+      "cases_observed": 3,
+      "case_status_counts": {
+        "coverage_unproven": 1,
+        "exact_observation": 1,
+        "coverage_gap": 1
+      },
+      "exact_positive_observations": 0,
+      "exact_negative_observations": 1,
+      "fixture_parity_demonstrated": false,
+      "coverage_status": "gap_or_unproven"
+    },
+    {
+      "id": "CKV_AWS_53",
+      "title": "S3 block public ACLs",
+      "trivy_ids": [
+        "AVD-AWS-0086"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "Only block_public_acls is changed; both scanners must evaluate the exact declared public-access control, even if their native resource attachment differs. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/resource/aws/S3BlockPublicACLs.py",
+        "https://avd.aquasec.com/misconfig/aws/s3/avd-aws-0086/"
+      ],
+      "cases_observed": 2,
+      "case_status_counts": {
+        "coverage_unproven": 1,
+        "exact_observation": 1
+      },
+      "exact_positive_observations": 0,
+      "exact_negative_observations": 1,
+      "fixture_parity_demonstrated": false,
+      "coverage_status": "gap_or_unproven"
+    },
+    {
+      "id": "CKV_AWS_54",
+      "title": "S3 block public policy",
+      "trivy_ids": [
+        "AVD-AWS-0087"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "Only block_public_policy is changed. Failure is a policy-configuration result, not proof that an anonymous request can reach the fictional bucket. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/resource/aws/S3BlockPublicPolicy.py",
+        "https://avd.aquasec.com/misconfig/aws/s3/avd-aws-0087/"
+      ],
+      "cases_observed": 2,
+      "case_status_counts": {
+        "coverage_unproven": 1,
+        "exact_observation": 1
+      },
+      "exact_positive_observations": 0,
+      "exact_negative_observations": 1,
+      "fixture_parity_demonstrated": false,
+      "coverage_status": "gap_or_unproven"
+    },
+    {
+      "id": "CKV_AWS_55",
+      "title": "S3 ignore public ACLs",
+      "trivy_ids": [
+        "AVD-AWS-0091"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "Only ignore_public_acls is changed; this behavior differs from rejecting new public ACL assignments and has its own negative fixture. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/resource/aws/S3IgnorePublicACLs.py",
+        "https://avd.aquasec.com/misconfig/aws/s3/avd-aws-0091/"
+      ],
+      "cases_observed": 2,
+      "case_status_counts": {
+        "coverage_unproven": 1,
+        "exact_observation": 1
+      },
+      "exact_positive_observations": 0,
+      "exact_negative_observations": 1,
+      "fixture_parity_demonstrated": false,
+      "coverage_status": "gap_or_unproven"
+    },
+    {
+      "id": "CKV_AWS_56",
+      "title": "S3 restrict public buckets",
+      "trivy_ids": [
+        "AVD-AWS-0093"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "Only restrict_public_buckets is changed. The fixture does not include a public bucket policy or make a live exposure claim. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/resource/aws/S3RestrictPublicBuckets.py",
+        "https://avd.aquasec.com/misconfig/aws/s3/avd-aws-0093/"
+      ],
+      "cases_observed": 2,
+      "case_status_counts": {
+        "coverage_unproven": 1,
+        "exact_observation": 1
+      },
+      "exact_positive_observations": 0,
+      "exact_negative_observations": 1,
+      "fixture_parity_demonstrated": false,
+      "coverage_status": "gap_or_unproven"
+    },
+    {
+      "id": "CKV_AWS_57",
+      "title": "S3 public write ACL",
+      "trivy_ids": [
+        "AVD-AWS-0092"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "Trivy combines public read and write ACL access in AVD-AWS-0092, so two Checkov controls map to one Trivy ID. The canned public-read-write variant necessarily includes read; it is isolated from other variants and tests the selected write control explicitly. This is not a claim that all custom grants are equivalent. Observed: with public ACLs ignored, Checkov rejects public-read-write while Trivy emits only an unscoped AWS-0092 PASS; explicitly disabling the blocks produces AWS-0092 FAIL on aws_s3_bucket_acl.subject. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/graph_checks/aws/S3PublicACLWrite.yaml",
+        "https://avd.aquasec.com/misconfig/aws/s3/avd-aws-0092/"
+      ],
+      "cases_observed": 3,
+      "case_status_counts": {
+        "coverage_unproven": 2,
+        "exact_observation": 1
+      },
+      "exact_positive_observations": 0,
+      "exact_negative_observations": 1,
+      "fixture_parity_demonstrated": false,
+      "coverage_status": "gap_or_unproven"
+    },
+    {
+      "id": "CKV_AWS_130",
+      "title": "Subnet automatic public IPv4 assignment",
+      "trivy_ids": [
+        "AVD-AWS-0164"
+      ],
+      "mapping_status": "candidate",
+      "mapping_note": "Only the subnet automatic-public-IPv4 flag is changed; actual routing and runtime reachability remain outside static scanner scope. Trivy 0.76.2 PASS records in this mode lack exact resource/file identity; they are not sufficient positive evidence for this contract. Candidate correspondence is not replacement parity.",
+      "source_urls": [
+        "https://github.com/bridgecrewio/checkov/blob/3.4.11/checkov/terraform/checks/resource/aws/SubnetPublicIP.py",
+        "https://avd.aquasec.com/misconfig/aws/ec2/avd-aws-0164/"
+      ],
+      "cases_observed": 2,
+      "case_status_counts": {
+        "coverage_unproven": 1,
+        "exact_observation": 1
+      },
+      "exact_positive_observations": 0,
+      "exact_negative_observations": 1,
+      "fixture_parity_demonstrated": false,
+      "coverage_status": "gap_or_unproven"
+    }
+  ],
+  "errors": [],
+  "trivy_checks_mode": "embedded checks from the pinned executable; fresh isolated cache; updates and deprecated checks disabled",
+  "generated_checkov_config_sha256": "afa6ec1ddd9b4f738b666ab6a78c7cf04893538bca136fbc65ade574625b220a",
+  "exit_code": 0,
+  "require_parity": false
+}
